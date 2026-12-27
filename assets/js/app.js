@@ -1,12 +1,4 @@
 /**
- * مقداردهی اولیه تمام Popoverهای موجود در صفحه.
- * ابتدا عناصر دارای ویژگی data-bs-toggle="popover" انتخاب می‌شوند،
- * سپس برای هر عنصر یک نمونه از Bootstrap Popover ساخته می‌شود.
- */
-const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
-const popoverList = [...popoverTriggerList].map((popoverTriggerEl) => new bootstrap.Popover(popoverTriggerEl));
-
-/**
  * ایجاد ماژول اصلی برنامه Scopo
  */
 angular.module("scopoApp", []);
@@ -4392,3 +4384,11 @@ document.querySelectorAll(".overflow-x-auto").forEach((container) => {
         container.classList.remove("is-dragging");
     });
 });
+
+/**
+ * مقداردهی اولیه تمام Popoverهای موجود در صفحه.
+ * ابتدا عناصر دارای ویژگی data-bs-toggle="popover" انتخاب می‌شوند،
+ * سپس برای هر عنصر یک نمونه از Bootstrap Popover ساخته می‌شود.
+ */
+const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
+const popoverList = [...popoverTriggerList].map((popoverTriggerEl) => new bootstrap.Popover(popoverTriggerEl));
