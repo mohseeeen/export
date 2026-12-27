@@ -3528,7 +3528,8 @@ function bxController($scope, $timeout) {
      */
     $scope.openScaleModal = function () {
         // مقدار اولیه برابر با وزن فعلی کل مواد
-        $scope.targetTotal = $scope.getSum();
+        $scope.targetTotal = 1000;
+        //$scope.targetTotal = $scope.getSum();
 
         // نمایش مدال
         var modal = bootstrap.Modal.getOrCreateInstance(document.getElementById("scaleModal"));
@@ -3721,6 +3722,190 @@ function bxController($scope, $timeout) {
         var currentWeight = parseFloat(input.peso) || 0;
 
         input.peso = Math.max(0, currentWeight + amount);
+    };
+
+    /**
+     * خروجی گرفتن از اطلاعات inputs به فرمت CSV
+     * باز کردن آبجکت tipo و حذف ویژگی‌های داخلی AngularJS
+     */
+    /**
+     * باز کردن مدال ذخیره فایل CSV
+     */
+    $scope.openExportModal = function () {
+        $scope.exportFileName = "ingredients";
+    };
+
+    /**
+     * ذخیره اطلاعات مواد اولیه در فایل CSV
+     * همراه با نام انتخابی، تاریخ شمسی و ساعت ذخیره‌سازی
+     */
+    $scope.exportCSV = function () {
+        let data = $scope.inputs;
+
+        if (!data || !data.length) return;
+
+        let fileName = ($scope.exportFileName || "ingredients").trim();
+
+        if (!fileName) return;
+
+        // ایجاد تاریخ شمسی
+        let now = new Date();
+
+        let date = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+        }).formatToParts(now);
+
+        let getPart = (type) => date.find((part) => part.type === type).value;
+
+        // ایجاد تاریخ و ساعت فایل
+        let timestamp =
+            [getPart("year"), getPart("month"), getPart("day")].join("-") +
+            "_" +
+            [
+                String(now.getHours()).padStart(2, "0"),
+                String(now.getMinutes()).padStart(2, "0"),
+                String(now.getSeconds()).padStart(2, "0"),
+            ].join("-");
+
+        let headers = [
+            "ingrediente",
+            "transation",
+            "zuccheri",
+            "grassi",
+            "proteine",
+            "altrisolidi",
+            "totalesolidi",
+            "h2o",
+            "pac",
+            "pod",
+            "euro",
+            "calorie",
+            "msnf",
+            "lactose",
+            "fibers",
+            "polioli",
+            "satfat",
+            "salt",
+            "totcarbo",
+            "sugars",
+            "stabiliser",
+            "category",
+            "peso",
+            "enabled",
+        ];
+
+        let csv = [
+            headers.join(","),
+            ...data.map((item) => {
+                let row = {
+                    ...item.tipo,
+                    peso: item.peso,
+                    enabled: item.enabled,
+                };
+
+                return headers
+                    .map((header) => {
+                        let value = row[header] ?? "";
+                        return `"${String(value).replace(/"/g, '""')}"`;
+                    })
+                    .join(",");
+            }),
+        ].join("\r\n");
+
+        let blob = new Blob(["\uFEFF" + csv], {
+            type: "text/csv;charset=utf-8;",
+        });
+
+        let url = URL.createObjectURL(blob);
+        let link = document.createElement("a");
+
+        link.href = url;
+        link.download = `${fileName}_${timestamp}.csv`;
+        link.click();
+
+        URL.revokeObjectURL(url);
+    };
+
+    /**
+     * وارد کردن اطلاعات مواد اولیه از فایل CSV
+     * و جایگزینی کامل آرایه inputs
+     */
+    $scope.importCSV = function (file) {
+        if (!file) return;
+
+        let reader = new FileReader();
+
+        reader.onload = function (event) {
+            let text = event.target.result.replace(/^\uFEFF/, "");
+
+            let rows = text.split(/\r?\n/).filter((row) => row.trim() !== "");
+
+            if (rows.length < 2) return;
+
+            let headers = rows[0].split(",").map((header) => header.trim());
+
+            let data = rows.slice(1).map((row) => {
+                let values = row.match(/("(?:[^"]|"")*"|[^,]*)(,|$)/g) || [];
+
+                values = values.map((value) => value.replace(/,$/, "").replace(/^"|"$/g, "").replace(/""/g, '"'));
+
+                let item = {};
+
+                headers.forEach((header, index) => {
+                    item[header] = values[index] || "";
+                });
+
+                let tipo = {};
+
+                Object.keys(item).forEach((key) => {
+                    if (key !== "peso" && key !== "enabled") {
+                        tipo[key] = item[key];
+                    }
+                });
+
+                [
+                    "zuccheri",
+                    "grassi",
+                    "proteine",
+                    "altrisolidi",
+                    "totalesolidi",
+                    "h2o",
+                    "pac",
+                    "pod",
+                    "euro",
+                    "calorie",
+                    "msnf",
+                    "lactose",
+                    "fibers",
+                    "polioli",
+                    "satfat",
+                    "salt",
+                    "totcarbo",
+                    "sugars",
+                    "stabiliser",
+                ].forEach((key) => {
+                    if (tipo[key] !== undefined) {
+                        tipo[key] = Number(tipo[key]);
+                    }
+                });
+
+                tipo.selected = true;
+
+                return {
+                    tipo: tipo,
+                    peso: Number(item.peso) || 0,
+                    enabled: item.enabled === "true",
+                };
+            });
+
+            $scope.$apply(function () {
+                $scope.inputs = data;
+            });
+        };
+
+        reader.readAsText(file, "UTF-8");
     };
 
     /**

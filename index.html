@@ -21,6 +21,17 @@
             <span class="material-symbols-rounded">add</span>
             <span class="ms-1">دستور جدید</span>
         </button>
+        <button class="btn btn-danger" type="button" ng-click="openExportModal()" data-bs-toggle="modal"
+            data-bs-target="#exportModal">
+            Export CSV
+        </button>
+        <label for="importCSV" class="btn btn-primary">
+            <span class="material-symbols-rounded">upload</span>
+            Import CSV
+        </label>
+
+        <input type="file" id="importCSV" accept=".csv,text/csv" hidden
+            onchange="angular.element(this).scope().importCSV(this.files[0]); this.value='';" />
     </header>
 
     <div class="container-fluid">
@@ -1118,6 +1129,39 @@
 
         </div>
 
+    </div>
+
+
+
+
+
+    <div class="modal fade" id="exportModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Save CSV</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <label class="form-label">File Name</label>
+                    <input type="text" class="form-control" ng-model="exportFileName" placeholder="Enter file name" />
+                    <small class="text-muted">File will be saved as CSV.</small>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="button" class="btn btn-primary" ng-click="exportCSV()" data-bs-dismiss="modal">
+                        Save
+                    </button>
+                </div>
+
+            </div>
+        </div>
     </div>
 
     <!-- <script src="./assets/js/app.js"></script> -->
