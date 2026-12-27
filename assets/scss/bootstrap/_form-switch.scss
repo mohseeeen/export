@@ -1,0 +1,71 @@
+.form-switch {
+    padding-right: 3rem;
+    min-height: 1rem;
+}
+.form-switch .form-check-input {
+    --switch-width: 32px;
+    --switch-height: 14px;
+    --thumb-size: 20px;
+    --padding: 0rem;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    margin-top: 0;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    appearance: none;
+    background-color: #969696;
+    background-image: none;
+    position: relative;
+    box-shadow: none !important;
+    transition:
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+.form-switch .form-check-input::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: var(--padding);
+    width: var(--thumb-size);
+    height: var(--thumb-size);
+    border-radius: 50%;
+    background: #fff;
+    transform: translateY(-50%);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 2px 6px rgba(0, 0, 0, 0.18);
+    transition:
+        transform 0.25s ease,
+        right 0.25s ease,
+        width 0.15s ease,
+        height 0.15s ease;
+}
+.form-switch .form-check-input:hover {
+    box-shadow: 0 0 0 0.35rem rgba(var(--bs-primary-rgb), 0.08);
+}
+.form-switch .form-check-input:focus {
+    outline: 0;
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.25);
+}
+.form-switch .form-check-input:active::before {
+    width: 1.22rem;
+    height: 1.22rem;
+}
+.form-switch .form-check-input:checked {
+    background-color: #666;
+}
+.form-switch .form-check-input:checked::before {
+    right: calc(100% - var(--thumb-size) - var(--padding));
+}
+.form-switch .form-check-input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+.form-switch .form-check-input:disabled::before {
+    box-shadow: none;
+}
+.form-switch .form-check-label {
+    cursor: pointer;
+    user-select: none;
+}

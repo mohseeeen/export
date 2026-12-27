@@ -1,0 +1,187 @@
+/*  Examples
+// Default - style
+<div class="app-calc-range-wraper mb-2">
+    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+    <div class="app-calc-range">
+        <div class="x-range"></div>
+        <div class="x-min">12</div>
+        <div class="x-max">14</div>
+        <div class="x-indicator"></div>
+    </div>
+    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+</div>
+
+<div class="app-calc-range-wraper mb-2">
+    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+    <div class="app-calc-range out-of-range">
+        <div class="x-range"></div>
+        <div class="x-min">12</div>
+        <div class="x-max">14</div>
+        <div class="x-indicator out-of-range"></div>
+    </div>
+    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+</div>
+
+<div class="app-calc-range-wraper">
+    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+    <div class="app-calc-range plasticity out-of-range">
+        <div class="x-range"></div>
+        <div class="x-min">12</div>
+        <div class="x-max">14</div>
+        <div class="x-indicator "></div>
+    </div>
+    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+</div>
+*/
+.app-calc-range-wraper {
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    // btn +/-
+    .btn-autoformulation {
+        --bs-btn-color: #f3edf1;
+        --bs-btn-bg: #534952;
+        --bs-btn-hover-color: #f3edf1;
+        --bs-btn-hover-bg: #534952;
+        --bs-btn-active-color: #f3edf1;
+        --bs-btn-active-bg: #534952;
+        --bs-btn-disabled-color: #f3edf1;
+        --bs-btn-disabled-bg: #534952;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        font-size: 1.1rem;
+        border: 0;
+        border-radius: 50%;
+        transform: none;
+        opacity: 0.5;
+
+        box-shadow: none;
+    }
+    &:hover {
+        .btn-autoformulation {
+            opacity: 1;
+        }
+    }
+}
+.app-calc-range {
+    --calc-range-bg: linear-gradient(
+        90deg,
+        transparent,
+        #ffce73 30%,
+        #ffce73 38%,
+        #00a507 42%,
+        #00a507 58%,
+        #ffce73 62%,
+        #ffce73 70%,
+        transparent
+    );
+    --calc-rang-height: 1rem;
+    // x range
+    --calc-range-x-range-bg: #00a507;
+    // indiactor
+    --indicator-bg: #ccc;
+    --indicator-border-color: #fff;
+    --indicator-width: 0.4rem;
+    --indicator-height: 22px;
+    --indicator-margin-left: -0.2rem;
+    --indicator-shadow: 0rem 0rem 0.5rem 0.2rem black;
+    width: 100%;
+    height: clamp(14px, 2.4vh, 2rem);
+    border-radius: 99.9rem;
+    position: relative;
+    background: var(--calc-range-bg);
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+
+    // center range
+    .x-range {
+        position: absolute;
+        left: 40%;
+        right: 40%;
+        top: 0;
+        bottom: 0;
+        background: var(--calc-range-x-range-bg);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+    }
+    // min & max
+    .x-min,
+    .x-max {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        line-height: 1.4rem;
+        font-size: 10px;
+        color: black;
+        font-weight: bold;
+        line-height: 1.6;
+        font-variant-numeric: tabular-nums;
+    }
+    .x-min {
+        right: 62%;
+    }
+    .x-max {
+        left: 62%;
+    }
+    // indiactor
+    .x-indicator {
+        background: var(--indicator-bg);
+        width: var(--indicator-width);
+        height: var(--indicator-height);
+        margin-left: var(--indicator-margin-left);
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        z-index: 2;
+        border: 1px solid var(--indicator-border-color);
+        box-shadow: var(--indicator-shadow);
+        transition: 1s all;
+        border-radius: 0.5rem;
+        &.out-of-range {
+            background: red;
+        }
+    }
+
+    // style for out of range
+    // styles
+    &.out-of-range {
+        --calc-range-bg: linear-gradient(
+            90deg,
+            transparent,
+            rgb(255 76 76) 30%,
+            rgb(255 76 76) 38%,
+            #00a507 42%,
+            #00a507 58%,
+            rgb(255 76 76) 62%,
+            rgb(255 76 76) 70%,
+            transparent
+        );
+    }
+    // pastic style
+    &.plasticity {
+        --calc-range-bg: #aaaaaa;
+        .x-range {
+            background: lime;
+            transition: background-color 0.5s;
+            mask-image: none;
+            -webkit-mask-img: none;
+            left: 30%;
+            right: 30%;
+        }
+        .x-min {
+            right: 72%;
+        }
+        .x-max {
+            left: 72%;
+        }
+
+        // out of range
+        &.out-of-range {
+            .x-range {
+                background: #dd4a49;
+            }
+        }
+    }
+}

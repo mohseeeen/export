@@ -1,0 +1,46 @@
+.table thead > tr > th,
+.table tbody > tr > th,
+.table tfoot > tr > th,
+.table thead > tr > td,
+.table tbody > tr > td,
+.table tfoot > tr > td {
+    vertical-align: middle;
+}
+table {
+    margin: 0 !important;
+    font-size: 1rem;
+}
+.table-noborder td {
+    background: transparent;
+    border-collapse: collapse;
+    border-color: rgba(0, 0, 0, 0.1);
+}
+.table-noborder {
+    background: transparent;
+    border-collapse: collapse;
+    border: none;
+}
+.table-responsive .table {
+    table-layout: auto;
+}
+.table-responsive .table {
+    table-layout: auto;
+}
+
+.table-noborder tr:first-child td,
+.table-noborder tr:first-child th {
+    border-top: 0;
+}
+.table-noborder tr td:first-child,
+.table-noborder tr th:first-child {
+    border-left: 0;
+}
+
+.table-responsive {
+    min-height: 0.01%;
+    overflow-x: auto;
+}
+.table-responsive {
+    margin: 0;
+    border: none;
+}

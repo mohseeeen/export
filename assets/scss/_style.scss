@@ -1,0 +1,233 @@
+#app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    background-color: #333;
+    color: #ccc;
+    padding: 0 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow:
+        0 0.5rem 1rem #00000026,
+        inset 0 -1px #ffffff26;
+}
+.select-ing {
+    width: 220px;
+}
+.peso-ing {
+    width: 100px;
+}
+/*  */
+.l-table-wrapper {
+    border-radius: 1rem;
+    padding: 0;
+    overflow: auto;
+    box-shadow: 0 0 10px gray;
+}
+
+.l-loading {
+    transition: opacity 0.5s ease-out;
+    opacity: 1;
+}
+
+.panel-box .table {
+    transition: opacity 1s;
+    opacity: 1;
+}
+.l-table-ingredients {
+    margin: 0;
+}
+.l-table-ingredients th {
+    background: #eee;
+    border-color: #ccc;
+}
+.l-table-ingredients tr:last-child td {
+    border-bottom: 0;
+}
+.l-table-ingredients .td-arrows {
+    padding: 0.5rem 0.5rem !important;
+    background: #d0cfff !important;
+}
+.l-recipe-ingredients .td-separator {
+    width: auto !important;
+}
+.l-recipe-ingredients .th-price {
+    width: 5em;
+}
+.l-recipe-ingredients .table-noborder .td-grams-buttons,
+.l-recipe-ingredients .table-noborder td.x-enabled {
+    padding: 0;
+    background: rgba(0, 0, 0, 0.04);
+}
+.l-recipe-ingredients .td-name {
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    min-width: 15em;
+}
+.l-recipe-ingredients .x-name {
+    color: black;
+    line-height: 1.1;
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: bold;
+    border-color: transparent;
+    box-shadow: none;
+    background: transparent;
+}
+@media (min-width: 769px), (min-width: 768px) and (orientation: landscape) {
+    @container recipe-ingredients (min-width: 0rem) {
+        .l-recipe-ingredients .l-table-ingredients .x-name {
+            font-size: clamp(1.2rem, min(2.5cqi, calc(0.1rem + 1vw)), 1.5rem);
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+.l-recipe-ingredients .table-noborder .td-grams-buttons {
+    padding: 0.5rem;
+    max-width: 100px;
+    background: rgba(0, 0, 0, 0.04);
+}
+.l-recipe-ingredients .table-noborder td.x-enabled {
+    padding: 0.5rem;
+    max-width: 50px;
+    background: rgba(0, 0, 0, 0.04);
+    /* width: 160px; */
+}
+.l-recipe-ingredients .table-noborder td.peso {
+    padding: 0.5rem;
+    max-width: 80px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+.l-recipe-ingredients .table-noborder td.price {
+    padding: 0.5rem;
+    min-width: 100px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.td-grams-buttons .form-control {
+    width: 70px;
+    text-align: center;
+    border-radius: 3px;
+    box-shadow: none;
+    border: 1px solid black;
+    min-width: 50px;
+    padding: 8px 3px;
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.05);
+    color: #337ab7;
+    font-weight: bold;
+}
+.l-recipe-ingredients .x-step {
+    padding: 0.5rem 1rem;
+    color: black;
+    display: flex;
+    justify-items: center;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 2rem;
+    border-color: transparent !important;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+.l-table-ingredients .tr-disabled {
+    background-color: rgba(0, 0, 0, 0.3);
+    opacity: 0.5;
+}
+.l-table-ingredients .tr-disabled .td-arrows {
+    background-color: transparent !important;
+}
+
+.l-table-ingredients .tr-disabled .link-primary {
+    color: black !important;
+}
+.l-table-ingredients .tr-disabled .peso {
+    color: black !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+.l-table-ingredients .tr-disabled .price {
+    color: black !important;
+}
+.l-table-ingredients > tbody > tr:hover {
+    box-shadow: rgba(255, 242, 0, 0.36) 0px 0px 4rem 0rem inset;
+}
+.l-recipe-ingredients .tr-disabled {
+    background: rgb(221, 221, 221) !important;
+}
+.l-recipe-ingredients .tr-warning {
+    background: rgb(255, 232, 249);
+}
+/*  */
+
+.l-recipe-calc {
+    font-size: 1.2rem;
+    border-radius: 1rem;
+    /* margin-top: 0.6rem; */
+    padding: 1rem;
+    background: #24282d;
+}
+
+.l-recipe-calc-body {
+    background-color: #2d3238;
+    border-radius: 1rem;
+    padding: 0.8rem;
+}
+.l-recipe-calc .table td {
+    border-color: #3a3f45;
+    color: #b6b7ba;
+    font-size: 14px;
+    font-weight: 500;
+}
+/*  */
+
+.table-products .table-success {
+    opacity: 0.2;
+    color: var(--bs-success);
+}
+.table-products .table-success .btn-danger {
+    background: var(--bs-success) !important;
+    border-color: var(--bs-success) !important;
+}
+/* components */
+/* item-label */
+.item-label {
+    --app-item-lable-bg: #fff;
+    --app-item-lable-border-color: transparent;
+    background: var(--app-item-lable-bg);
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--app-item-lable-border-color);
+    user-select: none;
+}
+.item-label.selected-item {
+    --app-item-lable-bg: linear-gradient(0deg, #21b6a8, #58cdc2) !important;
+    --app-item-lable-border-color: #21b6a8;
+}
+.item-label.ingredient-added {
+    --app-item-lable-bg: rgba(0, 0, 0, 0.5);
+    opacity: 0.4;
+    pointer-events: none;
+}
+.item-label.ingredient-added .form-check-input {
+    display: none;
+}
+
+.item-label .form-check-input {
+    --bs-form-check-bg: var(--bs-body-bg);
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin-top: 0;
+    border-radius: 50%;
+    border-width: 2px;
+}
+.item-label .form-check-input:checked {
+    background-color: rgba(0, 0, 0, 0.2);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 !important;
+}

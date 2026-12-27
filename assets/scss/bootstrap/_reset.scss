@@ -1,0 +1,38 @@
+:root,
+[data-bs-theme="light"] {
+    --bs-blue: #4e8ef7;
+    --bs-blue-rgb: 78, 142, 247;
+    --bs-primary: #475c91;
+    --bs-pink: #e85aad;
+    --bs-rose: #e76f8f;
+    --bs-red: #e85c5c;
+    --bs-primary-rgb: 71, 92, 145;
+    --bs-red-rgb: 232, 92, 92;
+    --bs-font-vazirmatn: "Vazirmatn", system-ui, sans-serif;
+    --bs-body-font-family: var(--bs-font-vazirmatn);
+    --bs-body-font-size: 1rem;
+    --bs-body-font-weight: 400;
+    --bs-body-line-height: 1.5;
+    --bs-body-color: #212529;
+    --bs-body-bg: #eee;
+    --bs-body-bg-rgb: 238, 238, 238;
+    --bs-box-shadow-sm: 0 4px 16px #233b5610;
+}
+body {
+    margin: 0;
+    font-family: var(--bs-body-font-family);
+    font-size: var(--bs-body-font-size);
+    font-weight: var(--bs-body-font-weight);
+    line-height: var(--bs-body-line-height);
+    color: var(--bs-body-color);
+    text-align: var(--bs-body-text-align);
+    background-color: var(--bs-body-bg);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}

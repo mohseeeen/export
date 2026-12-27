@@ -1,0 +1,158 @@
+<!doctype html>
+<html dir="rtl" lang="fa" ng-app>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>برنامه متعادلسازی بستنی - محسن گل محمدی</title>
+    <script src="./assets/js/angular.min.js"></script>
+    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="./assets/css/app.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+
+</head>
+
+<body ng-controller="bxController">
+
+
+
+
+    <div class="container pt-5">
+        <div class="wrap-app-table-ingr">
+            <div class="table-responsive">
+                <table class="table app-table-ingr">
+                    <thead>
+                        <tr>
+                            <th class="td-arrows">
+                                <span class="material-symbols-rounded">
+                                    open_with
+                                </span>
+                            </th>
+                            <th class="td-steep"></th>
+                            <th></th>
+                            <th class="td-name"></th>
+                            <th class="d-none d-md-table-cell"></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="sortable">
+                        <tr>
+                            <!-- move rows -->
+                            <td class="td-arrows">
+                                <span class="material-symbols-rounded">
+                                    drag_indicator
+                                </span>
+                            </td>
+                            <!-- steep ingr -->
+                            <td class="td-steep">
+                                <button class="btn btn-steep">
+                                    <span class="steep">مرحله</span>
+                                    <span>1</span>
+                                </button>
+                            </td>
+                            <!-- enable/disable ingr -->
+                            <td class="td-enabled">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" checked />
+                                </div>
+                            </td>
+                            <!-- ingr name -->
+                            <td class="td-name">
+                                <h6 class="x-name">شیر کامل 3.5 درصد</h6>
+                                <div class="x-type d-none d-md-block">
+                                    <span>milk,</span>
+                                    <span>animal</span>
+                                </div>
+                                <div class="my-3 d-flex align-items-center d-md-none">
+                                    <button class="btn btn-xxs btn-shadow-xs rounded-pill px-3">+</button>
+                                    <input
+                                        class="form-control form-control-sm rounded-pill w-a7 fw-bold text-center btn-shadow-sm mx-2"
+                                        type="text">
+                                    <button class="btn btn-xxs btn-shadow-xs rounded-pill px-3">-</button>
+                                </div>
+                            </td>
+                            <!-- td-grams-btn -->
+                            <td class="td-grams-btn d-none d-md-table-cell">
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <button class="btn btn-transparent btn-shadow-sm">+</button>
+                                    <input class="form-control mx-2" type="text">
+                                    <button class="btn btn-transparent btn-shadow-sm">-</button>
+                                </div>
+                            </td>
+                            <!-- td-precent -->
+                            <td class="td-precent text-ltr">
+                                <button class="btn btn-transparent btn-xxs btn-shadow-xs rounded-pill text-primary">
+                                    <span class="material-symbols-rounded md-18">lock</span>
+                                    <span>100%</span>
+                                </button>
+                            </td>
+                            <td></td>
+                            <!-- td-separator -->
+                            <td class="td-separator"></td>
+                            <!-- td-price -->
+                            <td class="td-price">
+                                <button class="btn btn-transparent btn-xxs btn-shadow-xs rounded-pill text-danger">
+                                    <span class="material-symbols-rounded md-18">
+                                        money
+                                    </span>
+                                    <span class="ms-2">2500 تومان</span>
+                                </button>
+                            </td>
+                        </tr>
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="./assets/js/app.js"></script>
+    <script>
+        /**
+         * Initializes SortableJS on the table body to enable drag-and-drop row reordering.
+         *
+         * @param {HTMLElement} document.querySelector("#sortable")
+         * Target container whose child rows can be reordered.
+         *
+         * @property {number} animation
+         * Duration of the drag-and-drop animation in milliseconds.
+         *
+         * @property {string} easing
+         * CSS easing function applied to the sorting animation.
+         *
+         * @property {string} handle
+         * CSS selector defining the only element that can initiate dragging.
+         *
+         * @property {string} chosenClass
+         * CSS class added to the row when it is selected for dragging.
+         *
+         * @property {Function} onChoose
+         * Adds the "is-dragging" class to the table body when a row is selected.
+         *
+         * @property {Function} onUnchoose
+         * Removes the "is-dragging" class from the table body when the selection ends.
+         */
+        Sortable.create(document.querySelector("#sortable"), {
+            animation: 250,
+            easing: "cubic-bezier(0.25, 1, 0.5, 1)",
+            handle: ".td-arrows",
+            chosenClass: "sortable-chosen",
+            forceFallback: true,
+            fallbackClass: "sortable-fallback",
+            group: 'shared',
+            pull: 'clone',
+            onChoose: function () {
+                document.querySelector("#sortable").classList.add("is-dragging");
+            },
+            onUnchoose: function () {
+                document.querySelector("#sortable").classList.remove("is-dragging");
+            }
+        });
+    </script>
+</body>
+
+</html>

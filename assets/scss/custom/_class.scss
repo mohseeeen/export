@@ -1,0 +1,98 @@
+/**
+ * مدیریت اسکرول افقی چیپ‌های مواد اولیه
+ * نوار اسکرول مخفی می‌شود، اما قابلیت اسکرول حفظ می‌شود.
+ */
+.overflow-x-auto {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer */
+}
+
+/**
+ * مخفی‌سازی ظاهری نوار اسکرول در مرورگرهای مبتنی بر WebKit
+ * مانند Chrome، Edge و Safari
+ */
+.overflow-x-auto::-webkit-scrollbar {
+    display: none;
+}
+/**
+ * استایل چیپ مواد اولیه بر اساس Material Design 2
+ * طراحی از نوع Action Chip با سطح خنثی و گوشه‌های کاملاً گرد
+ */
+.app-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    height: 36px;
+    padding: 0 6px 0 8px;
+
+    background-color: #ebebeb;
+    color: #0a0a0a;
+
+    // border: 1px solid #e0e0e0;
+    border-radius: 2rem;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        box-shadow 150ms ease;
+}
+
+/**
+ * وضعیت هاور چیپ
+ */
+.app-chip:hover {
+    background-color: #eeeeee;
+    border-color: #bdbdbd;
+}
+
+/**
+ * وضعیت فشرده شدن چیپ
+ */
+.app-chip:active {
+    background-color: #e0e0e0;
+}
+
+/**
+ * وضعیت فوکوس برای دسترسی‌پذیری
+ */
+.app-chip:focus-visible {
+    outline: 2px solid #3f51b5;
+    outline-offset: 2px;
+}
+
+.app-chip-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background-color: #6a6a6a;
+    border-radius: 10px;
+    margin-right: 0.5rem;
+    color: rgba($color: #fff, $alpha: 0.8);
+    .icon {
+        font-size: 14px;
+    }
+}
+.app-chip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background-color: #a3a3a3;
+    border-radius: 50%;
+    margin-left: 0.5rem;
+    color: rgba($color: #fff, $alpha: 0.8);
+}

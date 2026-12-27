@@ -1,0 +1,238 @@
+.btn {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+    will-change: transform, opacity;
+    fill: currentColor;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: 36px;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 500;
+    user-select: none;
+}
+.btn-xxs {
+    font-size: 0.7rem;
+    /* width: 34px; */
+    height: 21px;
+    border-color: rgba(0, 0, 0, 0.05) !important;
+    padding: 0 0.5rem;
+}
+.btn-lg {
+    height: 48px;
+}
+
+.btn-pink {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #e85aad;
+    --bs-btn-border-color: #e85aad;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: rgb(235.45, 114.75, 185.3);
+    --bs-btn-hover-border-color: rgb(234.3, 106.5, 181.2);
+    --bs-btn-focus-shadow-rgb: 197, 77, 147;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: rgb(236.6, 123, 189.4);
+    --bs-btn-active-border-color: rgb(234.3, 106.5, 181.2);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #000;
+    --bs-btn-disabled-bg: #e85aad;
+    --bs-btn-disabled-border-color: #e85aad;
+}
+.btn-darkgray {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #474747;
+    --bs-btn-border-color: #000;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #474747;
+    --bs-btn-hover-border-color: #000;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #474747;
+    --bs-btn-active-border-color: #000;
+    --bs-btn-disabled-color: #ccc;
+    --bs-btn-disabled-bg: #eee;
+    --bs-btn-disabled-border-color: #ddd;
+}
+.btn-outline-pink {
+    --bs-btn-color: #e85aad;
+    --bs-btn-border-color: #e85aad;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #e85aad;
+    --bs-btn-hover-border-color: #e85aad;
+    --bs-btn-focus-shadow-rgb: 220, 53, 69;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #e85aad;
+    --bs-btn-active-border-color: #e85aad;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #e85aad;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #e85aad;
+    --bs-gradient: none;
+}
+.btn-blue {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #4e8ef7;
+    --bs-btn-border-color: #4e8ef7;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: rgb(104.55, 158.95, 248.2);
+    --bs-btn-hover-border-color: rgb(95.7, 153.3, 247.8);
+    --bs-btn-focus-shadow-rgb: 66, 121, 210;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: rgb(113.4, 164.6, 248.6);
+    --bs-btn-active-border-color: rgb(95.7, 153.3, 247.8);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #000;
+    --bs-btn-disabled-bg: #4e8ef7;
+    --bs-btn-disabled-border-color: #4e8ef7;
+}
+.btn-outline-blue {
+    --bs-btn-color: #4e8ef7;
+    --bs-btn-border-color: #4e8ef7;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #4e8ef7;
+    --bs-btn-hover-border-color: #4e8ef7;
+    --bs-btn-focus-shadow-rgb: 220, 53, 69;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #3b82f5;
+    --bs-btn-active-border-color: #4e8ef7;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #4e8ef7;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: #4e8ef7;
+    --bs-gradient: none;
+}
+.btn-purple {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #7a4fc2;
+    --bs-btn-border-color: #7a4fc2;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: rgb(103.7, 67.15, 164.9);
+    --bs-btn-hover-border-color: rgb(97.6, 63.2, 155.2);
+    --bs-btn-focus-shadow-rgb: 142, 105, 203;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: rgb(97.6, 63.2, 155.2);
+    --bs-btn-active-border-color: rgb(91.5, 59.25, 145.5);
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #7a4fc2;
+    --bs-btn-disabled-border-color: #7a4fc2;
+}
+.btn-transparent {
+    --bs-btn-color: ;
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: ;
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-hover-border-color: transparent;
+    --bs-btn-focus-shadow-rgb: 142, 105, 203;
+    --bs-btn-active-color: ;
+    --bs-btn-active-bg: transparent;
+    --bs-btn-active-border-color: transparent;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #666;
+    --bs-btn-disabled-bg: transparent;
+    --bs-btn-disabled-border-color: transparent;
+}
+
+.btn-purple {
+    color: #f2f2f2;
+    background: linear-gradient(-135deg, #7146d9, #6338c8);
+    box-shadow: 0 8px 20px rgba(126, 87, 194, 0.35);
+    transition:
+        background 0.35s ease,
+        transform 0.2s ease,
+        box-shadow 0.35s ease;
+}
+.btn-purple:hover {
+    background: linear-gradient(-135deg, #6338c8, #6a41cd);
+    box-shadow: 0 10px 25px rgba(138, 92, 246, 0.35);
+}
+
+.btn .btn__ripple {
+    height: 100%;
+    right: 0px;
+    pointer-events: none;
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    z-index: -1;
+}
+.btn .btn__ripple::before,
+.btn .btn__ripple::after {
+    background-color: var(--ripple-color, #000);
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    content: "";
+    top: 0%;
+    right: 0%;
+    width: 100%;
+    height: 100%;
+}
+.btn .btn__ripple::before {
+    transition:
+        opacity 15ms linear,
+        background-color 15ms linear;
+    z-index: 1;
+}
+.btn .btn__ripple::after {
+    z-index: 0;
+    transition: opacity 150ms linear;
+}
+.btn:hover .btn__ripple::before {
+    opacity: 0.04;
+}
+.btn:focus .btn__ripple::before {
+    transition-duration: 75ms;
+    opacity: 0.12;
+}
+.btn:active .btn__ripple::after {
+    transition-duration: 75ms;
+    opacity: 0.12;
+}
+.btn__focus-ring {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    background: var(--Button--ring, #000);
+    border-radius: 50%;
+    opacity: 0.12;
+    animation: btn__ripple-out 325ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    transform: translate(50%, -50%);
+    transition:
+        opacity 15ms linear,
+        background-color 15ms linear;
+}
+.small .btn__focus-ring {
+    right: 10px;
+    top: 10px;
+    width: 20px;
+    height: 20px;
+}
+@keyframes btn__ripple-out {
+    from {
+        animation-timing-function: linear;
+        transform: translate(0) scale(1);
+        opacity: 0.1;
+    }
+    to {
+        transform: translate(0) scale(4);
+        opacity: 0;
+    }
+}
+
+// btn sm shadow
+.btn-shadow-sm {
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.3) !important;
+}
+.btn-shadow-xs {
+    box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.05) !important;
+}

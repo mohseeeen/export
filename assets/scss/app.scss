@@ -1,0 +1,24 @@
+@use "font/font";
+
+// bootstrap 5
+@use "bootstrap/bootstrap";
+@use "bootstrap/reset";
+@use "bootstrap/btn";
+@use "bootstrap/offcanvas";
+@use "bootstrap/list-group";
+@use "bootstrap/form-switch";
+@use "bootstrap/table";
+@use "bootstrap/form-control";
+@use "bootstrap/form-select";
+@use "bootstrap/dropdown-menu";
+@use "bootstrap/badge";
+@use "bootstrap/size";
+@use "bootstrap/typography";
+
+// custom class
+@use "custom/class";
+
+// App Components
+@use "component/app-calc-range";
+@use "component/app-table-ingr";
+@use "style";
