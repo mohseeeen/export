@@ -232,3 +232,23 @@
     border-color: rgba(0, 0, 0, 0.1);
     box-shadow: 0 !important;
 }
+.x-text {
+    font-size: 3rem;
+    color: white;
+    font-weight: 700;
+}
+.effect-pulsation {
+    animation: productionPulsation infinite 1s;
+}
+
+@keyframes productionPulsation {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}

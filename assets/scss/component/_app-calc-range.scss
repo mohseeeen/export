@@ -114,11 +114,12 @@
         top: 0;
         bottom: 0;
         line-height: 1.4rem;
-        font-size: 10px;
+        font-size: 11px;
         color: black;
-        font-weight: bold;
-        line-height: 1.6;
+        font-weight: 700;
+        line-height: 1.5;
         font-variant-numeric: tabular-nums;
+        text-shadow: 1px 0px rgba($color: #fff, $alpha: 0.5);
     }
     .x-min {
         right: 62%;

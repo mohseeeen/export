@@ -797,7 +797,7 @@ function bxController($scope, $timeout) {
         },
         {
             ingrediente: "Maltodextrin 19DE",
-            transation: "مالتودکسترین ۱۹ دکستروز اکی‌والنت",
+            transation: "مالتودکسترین 19",
             zuccheri: 95,
             grassi: 0,
             proteine: 0,
@@ -1201,7 +1201,7 @@ function bxController($scope, $timeout) {
         },
         {
             ingrediente: "Carboxymethyl Cellulose - E466",
-            transation: "کربوکسی‌متیل سلولز - E466",
+            transation: "کربوکسی‌ متیل سلولز",
             zuccheri: 0,
             grassi: 0,
             proteine: 0,
@@ -2932,7 +2932,7 @@ function bxController($scope, $timeout) {
             grassi: 100,
             proteine: 0,
             altrisolidi: 0,
-            totalesolidi: 0,
+            totalesolidi: 100,
             h2o: 0,
             pac: 0,
             pod: 0,
@@ -2943,7 +2943,7 @@ function bxController($scope, $timeout) {
             fibers: 0,
             polioli: 0,
             satfat: 0,
-            salt: 0.01,
+            salt: 0,
             totcarbo: 0,
             sugars: 0,
             stabiliser: 0,
@@ -4392,3 +4392,521 @@ document.querySelectorAll(".overflow-x-auto").forEach((container) => {
  */
 const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]');
 const popoverList = [...popoverTriggerList].map((popoverTriggerEl) => new bootstrap.Popover(popoverTriggerEl));
+
+/**
+ * استخراج نام مواد اولیه و مرتب‌سازی بر اساس وزن نزولی
+ */
+function showIngredients() {
+    const table = document.getElementById("ingredientList");
+    const ingredients = [];
+
+    if (!table) return;
+
+    const rows = table.querySelectorAll("tr");
+
+    rows.forEach(function (row) {
+        const name = row.querySelector("h5")?.textContent.trim();
+        const weightLabel = row.querySelector("label");
+
+        if (!name || !weightLabel) return;
+
+        const weight = parseFloat(weightLabel.textContent.replace(/[^\d.-]/g, ""));
+
+        ingredients.push({
+            name: name,
+            weight: weight || 0,
+        });
+    });
+
+    ingredients.sort(function (a, b) {
+        return b.weight - a.weight;
+    });
+
+    document.getElementById("showIngredients").textContent = ingredients.map((item) => item.name).join(", ");
+}
+
+/**
+ * @file مدیریت تولید و دانلود فایل PDF فرمول جلاتو در Scopo
+ * @description
+ * دریافت اطلاعات فرمول از کنترلر AngularJS،
+ * ساخت ساختار HTML اختصاصی برای خروجی PDF،
+ * قالب‌بندی مواد اولیه و دانلود مستقیم فایل با فرمت A5 افقی.
+ *
+ * @requires AngularJS
+ * @requires html2pdf.js
+ */
+
+/**
+ * تولید و دانلود مستقیم فایل PDF فرمول جلاتو
+ *
+ * @async
+ * @function printRecipe
+ * @returns {Promise<void>}
+ *
+ * @description
+ * این تابع اطلاعات فرمول فعال را از کنترلر AngularJS دریافت می‌کند
+ * و با استفاده از کتابخانه html2pdf.js یک فایل PDF تولید می‌کند.
+ *
+ * ساختار خروجی شامل موارد زیر است:
+ * - نام فرمول
+ * - شماره فرمول
+ * - وزن کل فرمول
+ * - تاریخ و ساعت تولید خروجی
+ * - مرحله تولید (Stage 1)
+ * - فهرست مواد اولیه و وزن هر ماده
+ * - مجموع وزن مواد اولیه
+ *
+ * @throws {Error} در صورت بروز خطا هنگام تولید فایل PDF
+ */
+async function printRecipe() {
+    /**
+     * دریافت عنصر جدول مواد اولیه از DOM
+     * این جدول به عنوان نقطه دسترسی به Scope کنترلر AngularJS استفاده می‌شود.
+     *
+     * @type {HTMLElement|null}
+     */
+    const table = document.getElementById("ingredientList");
+
+    /**
+     * بررسی وجود جدول مواد اولیه و بارگذاری AngularJS
+     * در صورت نبود هرکدام، اجرای تابع متوقف می‌شود.
+     */
+    if (!table || !window.angular) {
+        alert("Recipe data not found!");
+        return;
+    }
+
+    /**
+     * بررسی بارگذاری کتابخانه html2pdf.js
+     * این کتابخانه مسئول تبدیل HTML به فایل PDF و دانلود آن است.
+     */
+    if (typeof html2pdf === "undefined") {
+        alert("PDF library not loaded!");
+        return;
+    }
+
+    /**
+     * دریافت Scope کنترلر AngularJS متصل به جدول
+     *
+     * @type {Object}
+     */
+    const scope = angular.element(table).scope();
+
+    /**
+     * بررسی دسترسی به اطلاعات فرمول
+     * در صورت در دسترس نبودن Scope یا آرایه مواد اولیه،
+     * عملیات تولید PDF متوقف می‌شود.
+     */
+    if (!scope || !scope.inputs) {
+        alert("Recipe data not available!");
+        return;
+    }
+
+    /**
+     * دریافت اطلاعات موردنیاز از کنترلر AngularJS
+     */
+
+    /** @type {Array<Object>} فهرست مواد اولیه فرمول */
+    const inputs = scope.inputs;
+
+    /** @type {Object} اطلاعات و تنظیمات فرمول فعال */
+    const recipe = scope.recipe;
+
+    /** @type {number} مجموع وزن مواد اولیه فعال */
+    const total = scope.getSum();
+
+    /**
+     * دریافت وزن کل فرمول بر حسب کیلوگرم
+     *
+     * @type {number}
+     */
+    const weight = Number(recipe.weight) || 0;
+
+    /**
+     * ثبت تاریخ و ساعت فعلی برای درج در سربرگ PDF
+     *
+     * @type {string}
+     */
+    const date = new Date().toLocaleString();
+
+    /**
+     * تبدیل کاراکترهای خاص HTML به موجودیت‌های امن
+     *
+     * @function escapeHTML
+     * @param {*} value - مقدار ورودی برای تبدیل
+     * @returns {string} متن ایمن برای درج در HTML
+     *
+     * @description
+     * جلوگیری از تفسیر ناخواسته کاراکترهای HTML
+     * مانند تگ‌ها و علامت‌های نقل‌قول در محتوای خروجی.
+     */
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+            }[char];
+        });
+    }
+
+    /**
+     * متغیرهای موردنیاز برای ساخت جدول مواد اولیه
+     */
+
+    /** @type {string} کد HTML ردیف‌های جدول */
+    let rows = "";
+
+    /** @type {number} مجموع وزن مواد اولیه در مرحله فعلی */
+    let stageTotal = 0;
+
+    /** @type {number} شماره ردیف مواد اولیه */
+    let index = 0;
+
+    /**
+     * پیمایش مواد اولیه و ایجاد ردیف‌های جدول PDF
+     *
+     * مواد غیرفعال یا فاقد اطلاعات ماده اولیه از خروجی حذف می‌شوند.
+     * وزن هر ماده متناسب با وزن نهایی فرمول محاسبه می‌شود.
+     */
+    inputs.forEach(function (input) {
+        /**
+         * نادیده گرفتن مواد فاقد اطلاعات یا مواد غیرفعال
+         */
+        if (!input.tipo || input.enabled === false) return;
+
+        /**
+         * محاسبه وزن نهایی هر ماده بر اساس نسبت آن در فرمول
+         *
+         * @type {number}
+         */
+        const ingredientWeight = total ? ((100 * input.peso) / total) * 10 * weight : 0;
+
+        /**
+         * اضافه کردن وزن ماده به مجموع وزن مرحله
+         */
+        stageTotal += ingredientWeight;
+
+        /**
+         * افزایش شماره ردیف جدول
+         */
+        index++;
+
+        /**
+         * ایجاد ردیف HTML شامل شماره، نام و وزن ماده اولیه
+         */
+        rows += `
+            <tr>
+                <td class="number">${index}</td>
+                <td>${escapeHTML(input.tipo.transation)}</td>
+                <td class="weight">${ingredientWeight.toFixed(0)} g</td>
+                <td></td>
+            </tr>
+        `;
+    });
+
+    /**
+     * ایجاد عنصر اصلی مخصوص تولید PDF
+     *
+     * این عنصر به صورت موقت به DOM اضافه می‌شود
+     * و پس از پایان عملیات دانلود حذف خواهد شد.
+     *
+     * @type {HTMLDivElement}
+     */
+    const container = document.createElement("div");
+
+    /**
+     * تنظیم موقعیت و ابعاد ظرف اصلی PDF
+     *
+     * عرض 794 پیکسل برای ایجاد بوم خروجی مناسب در html2canvas
+     * در نظر گرفته شده است.
+     */
+    container.style.width = "794px";
+    container.style.position = "fixed";
+    container.style.left = "-10000px";
+    container.style.top = "0";
+    container.style.background = "#ffffff";
+
+    /**
+     * ایجاد ساختار HTML و CSS اختصاصی سند PDF
+     *
+     * تمام استایل‌های این بخش فقط روی خروجی PDF اعمال می‌شوند
+     * و تغییری در ظاهر اصلی برنامه ایجاد نمی‌کنند.
+     */
+    container.innerHTML = `
+        <style>
+
+            /**
+             * تنظیمات اصلی سند PDF
+             */
+            #scopo-pdf {
+                width: 100%;
+                padding: 30px 100px 20px 30px;
+                background: #fff;
+                color: #111;
+                font-family: Vazirmatn, Arial, sans-serif;
+                font-size: 14px;
+                box-sizing: border-box;
+            }
+
+            /**
+             * یکسان‌سازی محاسبه ابعاد عناصر داخلی سند
+             */
+            #scopo-pdf * {
+                box-sizing: border-box;
+            }
+
+            /**
+             * عنوان اصلی فرمول
+             * نمایش نام فرمول در مرکز سربرگ
+             */
+            #scopo-pdf h1 {
+                text-align: center;
+                font-size: 25px;
+                font-weight: bold;
+                margin: 0 0 1rem;
+                text-transform: uppercase;
+            }
+
+            /**
+             * بخش اطلاعات فرمول
+             * شامل شماره، وزن کل و تاریخ
+             */
+            #scopo-pdf .info {
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+                margin-bottom: 1rem;
+            }
+
+            /**
+             * ظاهر هر کادر اطلاعات در سربرگ
+             */
+            #scopo-pdf .info span {
+                border: 1px solid #000;
+                padding: 5px 12px;
+                font-weight: bold;
+            }
+
+            /**
+             * عنوان مرحله تولید
+             * مانند Stage 1
+             */
+            #scopo-pdf h3 {
+                text-align: center;
+                font-size: 15px;
+                font-weight: normal;
+                margin: 20px 0 12px;
+            }
+
+            /**
+             * تنظیمات کلی جدول مواد اولیه
+             */
+            #scopo-pdf table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+            /**
+             * تنظیمات سلول‌های جدول
+             */
+            #scopo-pdf td {
+                border: 1px solid #000;
+                padding: 9px;
+                border-bottom:0;
+                border-left:0;
+            }
+
+            #scopo-pdf td:last-child {
+                border-left: 1px solid #000;
+            }
+
+            /**
+             * ستون شماره ردیف
+             */
+            #scopo-pdf .number {
+                width: 9%;
+                text-align: center;
+            }
+
+            /**
+             * ستون وزن مواد اولیه
+             */
+            #scopo-pdf .weight {
+                width: 15%;
+                font-weight: bold;
+                text-align: center;
+                direction: ltr;
+            }
+
+            /**
+             * تنظیمات ردیف مجموع وزن مرحله
+             */
+            #scopo-pdf .total-row td {
+                border: none;
+                padding-top: 15px;
+                font-weight: bold;
+            }
+
+            /**
+             * کادر نمایش مجموع وزن مواد اولیه
+             */
+            #scopo-pdf .total-weight {
+                border: 1px solid #000 !important;
+                text-align: center;
+                direction: ltr;
+            }
+
+        </style>
+
+        <!-- محتوای اصلی سند PDF -->
+        <div id="scopo-pdf">
+
+            <!-- نام فرمول -->
+            <h1>${escapeHTML(recipe.name || "Gelato")}</h1>
+
+            <!-- اطلاعات شناسایی و مشخصات فرمول -->
+            <div class="info">
+                <span>Nr: 1</span>
+                <span>Weight: ${weight.toFixed(2)} kg</span>
+                <span>${escapeHTML(date)}</span>
+            </div>
+
+            <!-- عنوان مرحله تولید -->
+            <h3>Stage 1</h3>
+
+            <!-- جدول مواد اولیه -->
+            <table>
+                <tbody>
+
+                    <!-- ردیف‌های تولیدشده برای مواد اولیه -->
+                    ${rows}
+
+                    <!-- ردیف مجموع وزن مرحله -->
+                    <tr class="total-row">
+                        <td colspan="2"></td>
+                        <td class="total-weight">
+                            ${stageTotal.toFixed(0)} g
+                        </td>
+                        <td colspan="2">lore intro</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </div>
+    `;
+
+    /**
+     * اضافه کردن موقت سند PDF به DOM
+     *
+     * html2canvas برای تبدیل HTML به تصویر
+     * به حضور عنصر در DOM نیاز دارد.
+     */
+    document.body.appendChild(container);
+
+    /**
+     * تنظیمات مربوط به تولید فایل PDF
+     *
+     * @type {Object}
+     *
+     * margin:
+     * فاصله حاشیه‌های سند بر حسب واحد تعیین‌شده.
+     *
+     * filename:
+     * نام فایل PDF بر اساس نام فرمول.
+     *
+     * image:
+     * تنظیم فرمت و کیفیت تصویر خروجی.
+     *
+     * html2canvas:
+     * تنظیم نحوه تبدیل HTML به تصویر.
+     *
+     * jsPDF:
+     * تنظیم ابعاد صفحه، واحد اندازه‌گیری و جهت سند.
+     */
+    const options = {
+        /** فاصله حاشیه‌های صفحه بر حسب میلی‌متر */
+        margin: 0,
+
+        /**
+         * نام فایل خروجی
+         * حذف کاراکترهای غیرمجاز سیستم‌عامل از نام فایل
+         */
+        filename: `${(recipe.name || "Gelato").replace(/[\\/:*?"<>|]/g, "-")}.pdf`,
+
+        /**
+         * تنظیمات کیفیت تصویر سند
+         */
+        image: {
+            type: "jpeg",
+            quality: 0.98,
+        },
+
+        /**
+         * تنظیمات تبدیل HTML به تصویر
+         */
+        html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+        },
+
+        /**
+         * تنظیمات صفحه PDF
+         *
+         * unit:
+         * واحد اندازه‌گیری میلی‌متر.
+         *
+         * format:
+         * اندازه کاغذ A5.
+         *
+         * orientation:
+         * جهت افقی (landscape) یا عمودی (portrait).
+         */
+        jsPDF: {
+            unit: "mm",
+            format: "a5",
+            orientation: "landscape",
+        },
+    };
+
+    /**
+     * اجرای فرایند تولید و دانلود PDF
+     *
+     * ابتدا عنصر HTML به کتابخانه html2pdf داده می‌شود،
+     * سپس تنظیمات اعمال شده و فایل نهایی دانلود می‌شود.
+     */
+    try {
+        await html2pdf().set(options).from(container.querySelector("#scopo-pdf")).save();
+    } catch (error) {
+        /**
+         * ثبت جزئیات خطا در کنسول مرورگر
+         * و نمایش پیام خطا به کاربر
+         */
+        console.error("PDF export error:", error);
+
+        alert("PDF generation failed!");
+    } finally {
+        /**
+         * پاک‌سازی DOM پس از اتمام عملیات
+         *
+         * چه دانلود موفق باشد و چه خطا رخ دهد،
+         * عنصر موقت PDF از صفحه حذف خواهد شد.
+         */
+        container.remove();
+    }
+}
+
+/**
+ * اتصال تابع به شیء window
+ *
+ * این اتصال باعث می‌شود تابع از طریق HTML
+ * و رویدادهایی مانند onclick قابل دسترسی باشد.
+ *
+ * @global
+ * @function window.printRecipe
+ */
+window.printRecipe = printRecipe;

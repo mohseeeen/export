@@ -9,6 +9,7 @@
     <script src="./assets/js/angular.min.js"></script>
     <script src="./assets/js/bootstrap.bundle.min.js"></script>
     <script src="./assets/js/Sortable.min.js"></script>
+    <script src="./assets/js/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="./assets/css/app.min.css" />
 </head>
 
@@ -16,7 +17,12 @@
 
     <!-- App header -->
     <header id="app-header">
-        <img src="./assets/img/logo.svg" width="50px" alt="gelatoincasa.org" />
+        <div class="d-flex align-items-center">
+            <img src="./assets/img/logo.svg" width="50px" alt="gelatoincasa.org" />
+            <h6 class="ms-2">
+                برنامه متعادل سازی بستنی
+            </h6>
+        </div>
     </header>
 
     <div class="container-fluid">
@@ -35,17 +41,30 @@
                     type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">بالانس
                     دستور</button>
             </li>
+
+            <!-- label -->
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane"
                     type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">لیبل</button>
             </li>
+
+            <!-- Overrun calculation -->
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="Overrun-tab" data-bs-toggle="tab" data-bs-target="#Overrun-tab-pane"
+                    type="button" role="tab" aria-controls="Overrun-tab-pane" aria-selected="false">محاسبه
+                    اورران</button>
+            </li>
+
+            <!-- product -->
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane"
                     type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false">تولید</button>
             </li>
+
+            <!-- export/import -->
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="save-tab" data-bs-toggle="tab" data-bs-target="#save-tab-pane"
-                    type="button" role="tab" aria-controls="save-tab-pane" aria-selected="false">خروجی دستور</button>
+                    type="button" role="tab" aria-controls="save-tab-pane" aria-selected="false">مدیریت داده‌ها</button>
             </li>
         </ul>
         <div class="tab-content" id="myTabContent">
@@ -53,7 +72,7 @@
             <!-- General -->
             <div class="tab-pane fade show active" id="general-tab-pane" role="tabpanel" aria-labelledby="general"
                 tabindex="0">
-                <div class="m-5">
+                <div class="m-3">
                     <div class="mb-3">
                         <label for="recipename" class="form-label">Name:</label>
                         <input ng-model="recipe.name" type="text" class="form-control form-control-lg" id="recipename"
@@ -759,6 +778,138 @@
             <div class="tab-pane fade" id="contact-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
                 <div class="m-3">
 
+                    <div class="d-grid gap-2 mb-3">
+                        <button onclick="showIngredients()" type="button"
+                            class="btn btn-xlg rounded-4 btn-success btn-shadow-xs">
+                            به‌روزرسانی فهرست مواد اولیه
+                        </button>
+
+                        <div class="card bg-white shadow-sm rounded-4">
+                            <div class="card-body" id="showIngredients"></div>
+                        </div>
+                    </div>
+
+                    <table class="table table-hover text-ltr">
+                        <tr>
+                            <th>Nutritional values ({{ricetta}})</th>
+                            <th></th>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                Energy KJ (100g)
+                            </td>
+                            <td>
+                                {{getSumKcal()*4.184/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                Energy Kcal (100g)
+                            </td>
+                            <td>
+                                {{getSumKcal()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+
+                            </td>
+                            <td>
+                                %
+                            </td>
+                        </tr>
+
+                        <tr class="active">
+                            <td>
+                                Total fats
+                            </td>
+                            <td>
+                                {{getSumGrassi()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="text-indent: 40px">
+                                Saturated fats
+                            </td>
+                            <td>
+                                {{getSumSFat()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr class="active">
+                            <td>
+                                Carbohydrates (total)
+                            </td>
+                            <td>
+                                {{getSumCarbo()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+                        <tr class="active">
+                            <td>
+                                Carbohydrates EU (Excl. Fibers)
+                            </td>
+                            <td>
+                                {{getSumCarbo()/getSum()*100 - getSumFibers()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td style="text-indent: 40px">
+                                Sugars
+                            </td>
+                            <td>
+                                {{getSumSugars()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+
+                        <tr>
+                            <td style="text-indent: 40px">
+                                Sugar alcohols
+                            </td>
+                            <td>
+                                {{getSumPoly()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                Dietary fibers
+                            </td>
+                            <td>
+                                {{getSumFibers()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr class="active">
+                            <td>
+                                Proteins
+                            </td>
+                            <td>
+                                {{getSumProteine()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                Salt
+                            </td>
+                            <td>
+                                {{getSumSalt()/getSum()*100 | number:2}}
+                            </td>
+                        </tr>
+                    </table>
+                    <div class="text-ltr mb-4">
+                        <p>Energy from protein: {{ ((getSumProteine()/getSum()*100)*4)/(getSumKcal()/getSum()*100)*100 |
+                            number:2}} %</p>
+                        <p>Energy from fat: {{ ((getSumGrassi()/getSum()*100)*4)/(getSumKcal()/getSum()*100)*100 |
+                            number:2}} %</p>
+                    </div>
+
                     <!-- custo -->
                     <table class="table table-hover text-ltr">
                         <tr>
@@ -864,14 +1015,83 @@
                 </div>
             </div>
 
+            <!-- Overrun tab -->
+            <div class="tab-pane fade" id="Overrun-tab-pane" role="tabpanel" aria-labelledby="Overrun-tab" tabindex="0">
+                <div class="m-5">
+                    <p><strong>محاسبه اورران (بر اساس تخمین چگالی)</strong></p>
+                    <table class="table">
+                        <tr>
+                            <td>جرم آب داخل ظرف</td>
+                            <td><input id="wwater" type="text" ng-model="mWater" placeholder="g" class="form-control">
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>جرم بستنی داخل ظرف</td>
+                            <td><input id="wice" type="text" ng-model="mIce" placeholder="g" class="form-control"></td>
+                        </tr>
+                        <tr class="table-danger">
+                            <td>افزایش حجم (اورران)</td>
+                            <td>Overrun = {{ ( ( 100/( (getSumGrassi()/getSum())*100/0.93 + (
+                                (getSumTotsolidi()/getSum())*100 -
+                                (getSumGrassi()/getSum())*100 )/1.58 + ( 100-(getSumTotsolidi()/getSum())*100 ) ) ) -
+                                (mIce/mWater) ) /
+                                (mIce/mWater) *100 | number:0 }} %</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>محاسبه اورران (بر اساس وزن مخلوط)</strong></p>
+                    <table class="table">
+                        <tr>
+                            <td>وزن مخلوط داخل ظرف</td>
+                            <td><input id="wmix" type="text" ng-model="wMix" placeholder="g" class="form-control"></td>
+                        </tr>
+                        <tr>
+                            <td>وزن بستنی داخل ظرف</td>
+                            <td><input id="wicemix" type="text" ng-model="wIcemix" placeholder="g" class="form-control">
+                            </td>
+                        </tr>
+                        <tr class="table-danger">
+                            <td>افزایش حجم (اورران)</td>
+                            <td>Overrun = {{ 100*(wMix-wIcemix)/wIcemix | number:0 }} %</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
             <!-- product tab -->
             <div class="tab-pane fade" id="disabled-tab-pane" role="tabpanel" aria-labelledby="disabled-tab"
                 tabindex="0">
                 <div class="m-5">
                     <div class="d-grid gap-2">
-                        <button ng-show="inputs.length" type="button" class="btn btn-danger btn-lg"
+
+                        <h5 class="text-center fw-700 mb-3">وارد کردن وزن برای:</h5>
+                        <!-- select ingredienr for weight -->
+                        <div class="dropdown-center d-grid mb-3">
+                            <button class="btn btn-white btn-xlg btn-shadow-sm rounded-4 dropdown-toggle" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                کل دستور (رسپی)
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-lg w-100">
+                                <li><a class="dropdown-item active" href="#">کل دستور (رسپی)</a></li>
+                                <li><a class="dropdown-item" href="#">مرحله 1</a></li>
+                                <li><a class="dropdown-item" href="#">مرحله 2</a></li>
+                                <li ng-repeat="input in inputs"><a class="dropdown-item"
+                                        href="#">{{input.tipo.transation}}</a></li>
+                            </ul>
+                        </div>
+
+                        <button class="btn btn-white btn-xlg btn-shadow-sm rounded-4 mb-3" type="button">
+                            وزن: 10 کیلوگرم
+                        </button>
+
+                        <button type="button" class="btn btn-purple btn-xxxlg rounded-4 btn-shadow-xs"
                             data-bs-toggle="modal" data-bs-target="#productionModal" style="text-decoration: none">
-                            شروع تولید {{1000*recipe.weight | number}} گرم
+                            <div>
+                                <h1 class="text-ltr text-center">{{ (1000*recipe.weight)/1000 | number}} kg</h1>
+                                <div class="m-top-b x-text effect-pulsation ng-binding">
+                                    شروع تولید
+                                </div>
+                            </div>
                         </button>
 
                     </div>
@@ -882,15 +1102,21 @@
             <div class="tab-pane fade" id="save-tab-pane" role="tabpanel" aria-labelledby="save-tab" tabindex="0">
 
                 <div class="m-5">
+
                     <div class="d-grid gap-3">
-                        <button class="btn btn-lg btn-danger" type="button" ng-click="openExportModal()"
-                            data-bs-toggle="modal" data-bs-target="#exportModal">
-                            <span class="material-symbols-rounded me-2">download</span>
-                            خروجی گرفتن دستور بصورت فایل (CSV)
+                        <button type="button" class="btn btn-xlg btn-purple rounded-4 btn-shadow-sm"
+                            onclick="printRecipe()">
+                            <span class="material-symbols-rounded me-2">picture_as_pdf</span>
+                            خروجی PDF
                         </button>
-                        <label for="importCSV" class="btn btn-lg btn-primary">
+                        <button class="btn btn-xlg btn-danger rounded-4 btn-shadow-sm" type="button"
+                            ng-click="openExportModal()" data-bs-toggle="modal" data-bs-target="#exportModal">
+                            <span class="material-symbols-rounded me-2">download</span>
+                            خروجی (CSV)
+                        </button>
+                        <label for="importCSV" class="btn btn-xlg btn-primary rounded-4 btn-shadow-sm">
                             <span class="material-symbols-rounded me-2">upload</span>
-                            وارد کردن دستور بصورت فایل (CSV)
+                            ورودی (CSV)
                         </label>
 
                         <input type="file" id="importCSV" accept=".csv,text/csv" hidden
@@ -908,12 +1134,7 @@
 
 
 
-        <div class="footer text-center" style="padding: 30px 5px">
-            <p>
-                Design by mohsen golmohammadi - All rights reserved
-                <a href="http://scopo.ir" target="_blank">&copy; scopo.ir</a>
-            </p>
-        </div>
+
     </div>
 
     <!-- Modal -->
@@ -927,7 +1148,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <table class="table table-products">
+                    <table class="table table-products" id="ingredientList">
                         <tr ng-repeat="input in inputs">
                             <td ng-class="{'table-success': itemfnish}" class="text-center">{{$index + 1}}</td>
                             <td ng-class="{'table-success': itemfnish}">
@@ -1140,49 +1361,32 @@
 
     <!-- مدال تعیین وزن ماده -->
     <div class="modal fade" id="weightModal" tabindex="-1">
-
-        <div class="modal-dialog modal-dialog-centered">
-
-            <div class="modal-content">
-
-                <div class="modal-header">
-                    <h5 class="modal-title">
-                        تعیین وزن ماده
-                    </h5>
-
-                    <button type="button" class="btn-close" data-bs-dismiss="modal">
-                    </button>
-                </div>
-
+        <div class="modal-dialog">
+            <div class="modal-content  rounded-4">
                 <div class="modal-body">
-
-                    <!-- نام ماده انتخاب‌شده -->
-                    <div class="mb-3">
-                        {{ editingInput.tipo.transation }}
+                    <h4 class="text-primary mb-4">وزن</h4>
+                    <div class="input-group">
+                        <input type="number" class="form-control form-control-xxl text-rtl" ng-model="tempWeight"
+                            min="0" step="0.1">
+                        <span class="input-group-text fs-3">g</span>
+                        <span class="input-group-text text-bg-danger fs-3 fw-700 text-ltr">
+                            {{ (tempWeight || 0) / 1000 |
+                            number:1
+                            }}
+                            kg</span>
                     </div>
-
-                    <!-- ورود وزن -->
-                    <input type="number" class="form-control" ng-model="tempWeight" min="0" step="0.1"
-                        placeholder="وزن به گرم">
-
                 </div>
-
                 <div class="modal-footer">
-
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <button type="button" class="btn btn-lg btn-white" data-bs-dismiss="modal">
                         انصراف
                     </button>
-
-                    <button type="button" class="btn btn-primary" ng-click="saveWeight()">
-                        ثبت وزن
+                    <button type="button" class="btn btn-lg btn-danger" ng-click="saveWeight()">
+                        <span class="material-symbols-rounded me-2">check</span>
+                        ثبت
                     </button>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
 
@@ -1217,6 +1421,8 @@
             </div>
         </div>
     </div>
+
+    <div id="printRecipe" class="d-none"></div>
 
     <!-- <script src="./assets/js/app.js"></script> -->
     <script src="./assets/js/app.js"></script>
