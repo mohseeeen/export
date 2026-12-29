@@ -2986,6 +2986,9 @@ function bxController($scope, $timeout) {
     // دسترسی به توابع داخلی Math در قالب AngularJS
     $scope.Math = window.Math;
 
+    // hidden/show
+    $scope.isHideing = false;
+
     /**
      * محدودکردن مقدار ورودی به بازه صفر تا صد.
      *

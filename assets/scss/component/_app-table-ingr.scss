@@ -39,6 +39,13 @@
         box-shadow: rgba(255, 242, 0, 0.36) 0 0 4rem 0rem inset;
     }
 
+    // th enabled
+    .th-enabled {
+        .btn.active {
+            background: #c4c9e8;
+        }
+    }
+
     // td arrows
     .td-arrows {
         width: 45px;

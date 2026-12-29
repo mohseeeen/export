@@ -1,0 +1,108 @@
+.app-table-calc-wrapper {
+    background: #333;
+    color: #ccc;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    box-shadow: 0 0 10px gray;
+    margin-bottom: 1rem;
+}
+
+.app-table-calc-content {
+    // background: rgba(0, 0, 0, 0.3);
+    // box-shadow: rgba(0, 0, 0, 0.36) 0 0 1rem 0rem inset !important;
+    // padding: 0.5rem;
+    // border-radius: 1rem;
+    // border: 1px solid rgba(var(--bs-black-rgb), 0.25);
+    overflow: hidden;
+}
+
+.app-table-calc {
+    margin: 0;
+}
+
+.app-table-calc tr:not(.tr-scoobility):hover {
+    box-shadow: rgba(0, 0, 0, 0.36) 0 0 1rem 0rem inset;
+}
+
+.inner-shadow {
+    box-shadow: rgba(0, 0, 0, 0.36) 0 0 1rem 0rem inset !important;
+}
+
+.app-table-calc td {
+    color: #ccc;
+    font-size: 12px;
+    background: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0.2);
+    border-left: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 4px 5px;
+    @media (max-width: 576px) {
+        // padding: 4px 0.5rem;
+        .material-symbols-rounded {
+            display: none;
+        }
+    }
+}
+
+.app-table-calc td:last-child {
+    border-left: 0;
+}
+
+.app-table-calc tr:last-child td {
+    // border-bottom: 0;
+}
+
+.app-table-calc td.parametr_lable {
+    width: 100px;
+    max-width: 100px;
+    @media (min-width: 576px) {
+        width: 150px;
+        max-width: 150px;
+    }
+}
+
+.app-table-calc td.parametr_value {
+    width: 60px;
+    max-width: 60px;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 500;
+    direction: ltr;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.app-table-calc td.parametr_value.out-of-range {
+    background: rgba(var(--bs-danger-rgb), 0.2);
+}
+
+.app-table-calc td.parametr_value.warning {
+    background: rgba(var(--bs-warning-rgb), 0.3);
+}
+
+.app-table-calc td.parametr_range {
+    padding-right: 4px;
+    width: auto;
+}
+
+.tr-scoobility {
+    // background: rgba(0, 0, 0, 0.36);
+    // border-top-right-radius: 0.5rem;
+    // border-top-left-radius: 0.5rem;
+    td {
+        background: rgba(0, 0, 0, 0.36);
+        border-left: 0;
+        padding-top: 6px;
+        padding-bottom: 6px;
+        &.parametr_lable {
+            border-top-right-radius: 0.5rem;
+        }
+        &.parametr_value {
+            background: rgba(0, 0, 0, 0.36);
+        }
+        &.parametr_range {
+            border-top-left-radius: 0.5rem;
+        }
+    }
+}

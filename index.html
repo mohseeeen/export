@@ -27,46 +27,49 @@
 
     <div class="container-fluid">
 
+        <div class="overflow-x-auto">
+            <ul class="nav nav-underline flex-nowrap" id="myTab" role="tablist">
+                <!-- general -->
+                <li class="nav-item flex-shrink-0" role="presentation">
+                    <button class="nav-link active" id="general-tab" data-bs-toggle="tab"
+                        data-bs-target="#general-tab-pane" type="button" role="tab" aria-controls="general-tab-pane"
+                        aria-selected="true">عمومی</button>
+                </li>
 
-        <ul class="nav nav-tabs" id="myTab" role="tablist">
-            <!-- general -->
-            <li class="nav-item" role="presentation">
-                <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general-tab-pane"
-                    type="button" role="tab" aria-controls="general-tab-pane" aria-selected="true">عمومی</button>
-            </li>
+                <!-- balance recipe -->
+                <li class="nav-item flex-shrink-0" role="presentation">
+                    <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane"
+                        type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">بالانس
+                        دستور</button>
+                </li>
 
-            <!-- balance recipe -->
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile-tab-pane"
-                    type="button" role="tab" aria-controls="profile-tab-pane" aria-selected="false">بالانس
-                    دستور</button>
-            </li>
+                <!-- label -->
+                <li class="nav-item flex-shrink-0" role="presentation">
+                    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane"
+                        type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">لیبل</button>
+                </li>
 
-            <!-- label -->
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-tab-pane"
-                    type="button" role="tab" aria-controls="contact-tab-pane" aria-selected="false">لیبل</button>
-            </li>
+                <!-- Overrun calculation -->
+                <li class="nav-item flex-shrink-0" role="presentation">
+                    <button class="nav-link" id="Overrun-tab" data-bs-toggle="tab" data-bs-target="#Overrun-tab-pane"
+                        type="button" role="tab" aria-controls="Overrun-tab-pane" aria-selected="false">محاسبه
+                        اورران</button>
+                </li>
 
-            <!-- Overrun calculation -->
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="Overrun-tab" data-bs-toggle="tab" data-bs-target="#Overrun-tab-pane"
-                    type="button" role="tab" aria-controls="Overrun-tab-pane" aria-selected="false">محاسبه
-                    اورران</button>
-            </li>
+                <!-- product -->
+                <li class="nav-item flex-shrink-0" role="presentation">
+                    <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane"
+                        type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false">تولید</button>
+                </li>
 
-            <!-- product -->
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="disabled-tab" data-bs-toggle="tab" data-bs-target="#disabled-tab-pane"
-                    type="button" role="tab" aria-controls="disabled-tab-pane" aria-selected="false">تولید</button>
-            </li>
-
-            <!-- export/import -->
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="save-tab" data-bs-toggle="tab" data-bs-target="#save-tab-pane"
-                    type="button" role="tab" aria-controls="save-tab-pane" aria-selected="false">مدیریت داده‌ها</button>
-            </li>
-        </ul>
+                <!-- export/import -->
+                <li class="nav-item flex-shrink-0" role="presentation">
+                    <button class="nav-link" id="save-tab" data-bs-toggle="tab" data-bs-target="#save-tab-pane"
+                        type="button" role="tab" aria-controls="save-tab-pane" aria-selected="false">مدیریت
+                        داده‌ها</button>
+                </li>
+            </ul>
+        </div>
         <div class="tab-content" id="myTabContent">
 
             <!-- General -->
@@ -74,13 +77,13 @@
                 tabindex="0">
                 <div class="m-3">
                     <div class="mb-3">
-                        <label for="recipename" class="form-label">Name:</label>
+                        <label for="recipename" class="form-label">نام دستور:</label>
                         <input ng-model="recipe.name" type="text" class="form-control form-control-lg" id="recipename"
                             placeholder="Recipe" />
                     </div>
 
                     <div class="mb-3">
-                        <label for="temp" class="form-label">Serving temp °C:</label>
+                        <label for="temp" class="form-label">دما سرو °C:</label>
                         <select ng-model="input.temp" name="temp" id="temp" class="form-select text-ltr">
                             <option value="11">-{{recipe.temp}}°C</option>
                             <option value="11">-11°C</option>
@@ -91,7 +94,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="kg" class="form-label">Production:</label>
+                        <label for="kg" class="form-label">تولید:</label>
                         <input ng-model="recipe.weight" type="number" id="kg" class="form-control form-control-lg"
                             id="kg" placeholder="kg" />
                     </div>
@@ -107,379 +110,377 @@
 
             <!-- Balance Recipe -->
             <div class="tab-pane fade" id="profile-tab-pane" role="tabpanel" aria-labelledby="profile-tab" tabindex="0">
-                <div class="row">
-                    <!-- left -->
-                    <div class="col-12 col-lg-7">
-                        <div class="d-flex align-items-center justify-content-between mb-2">
-                            <button class="btn btn-pink" data-bs-toggle="offcanvas"
-                                data-bs-target="#ingredientsOffcanvas">
-                                <span class="material-symbols-rounded">add</span>
-                                <span class="ms-1">افزودنی جدید</span>
-                            </button>
-                            <div class="btn-group" role="group" aria-label="Basic example">
-                                <button ng-show="inputs.length" class="btn btn-purple" ng-click="balanceRecipe()">
-                                    متعادلسازی خودکار دستور
+
+                <div class="mt-3">
+
+                    <div class="row">
+
+                        <!-- left -->
+                        <div class="col-12 col-lg-8">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <button class="btn btn-pink inner-shadow rounded-pill" data-bs-toggle="offcanvas"
+                                    data-bs-target="#ingredientsOffcanvas">
+                                    <span class="material-symbols-rounded">add</span>
+                                    <span class="ms-1">افزودنی جدید</span>
                                 </button>
-                                <button ng-show="inputs.length" class="btn btn-purple" ng-click="undoBalance()">
-                                    <span class="material-symbols-rounded">refresh</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- table ingr -->
-                        <div class="wrap-app-table-ingr mb-5">
-                            <div class="table-responsive overflow-x-auto">
-                                <table class="table app-table-ingr">
-                                    <thead>
-                                        <tr ng-show="inputs.length">
-                                            <th class="td-arrows">
-                                                <span class="material-symbols-rounded">
-                                                    open_with
-                                                </span>
-                                            </th>
-                                            <th class="td-steep">
-                                                <span class="material-symbols-rounded">
-                                                    blender
-                                                </span>
-                                            </th>
-                                            <th></th>
-                                            <th class="td-name"></th>
-                                            <th class="d-none d-md-table-cell">
-                                                <!-- Total Weight -->
-                                                <button type="button" class="btn btn-transparent fw-bold"
-                                                    ng-click="openScaleModal()">
-                                                    <small>
-                                                        g {{getSum() | number:0}}
-                                                    </small>
-                                                </button>
-                                            </th>
-                                            <!-- td-precent -->
-                                            <th></th>
-                                            <th class="d-none d-sm-table-cell"></th>
-                                            <!-- td-separator -->
-                                            <th></th>
-                                            <!-- td-price -->
-                                            <th class="d-none d-sm-table-cell"></th>
-                                            <th></th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="sortable">
-                                        <!-- if empity -->
-                                        <tr ng-show="!inputs.length">
-                                            <td colspan="100%" class="text-center small p-3 text-muted">
-                                                موردی یافت نشد.
-                                            </td>
-                                        </tr>
-                                        <!-- end if empity -->
-                                        <tr ng-repeat="input in inputs"
-                                            ng-class="{ 'tr-disabled': input.enabled === false }">
-                                            <!-- move rows -->
-                                            <td class="td-arrows">
-                                                <span class="material-symbols-rounded">
-                                                    drag_indicator
-                                                </span>
-                                            </td>
-                                            <!-- steep ingr -->
-                                            <td class="td-steep">
-                                                <button class="btn btn-steep">
-                                                    <span class="steep">مرحله</span>
-                                                    <span>1</span>
-                                                </button>
-                                            </td>
-                                            <!-- enable/disable ingr -->
-                                            <td class="td-enabled">
-                                                <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" role="switch"
-                                                        ng-model="input.enabled" />
-                                                </div>
-                                            </td>
-                                            <!-- ingr name -->
-                                            <td class="td-name">
-                                                <h6 class="x-name">{{input.tipo.transation}}</h6>
-
-                                                <div class="my-3 d-flex align-items-center d-md-none">
-                                                    <button ng-click="adjustWeight(input, 10)"
-                                                        class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">+</button>
-                                                    <!-- دکمه باز کردن مدال تعیین وزن ماده -->
-                                                    <button type="button"
-                                                        class="btn btn-transparent btn-gram rounded-pill"
-                                                        ng-click="openWeightModal(input)">
-                                                        {{ input.peso || 0 }}
-                                                    </button>
-                                                    <button ng-click="adjustWeight(input, -10)"
-                                                        class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">-</button>
-                                                </div>
-                                            </td>
-                                            <!-- td-grams-btn -->
-                                            <td class="td-grams-btn d-none d-md-table-cell">
-                                                <div class="d-flex align-items-center">
-                                                    <button ng-click="adjustWeight(input, 10)"
-                                                        class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">+</button>
-                                                    <!-- دکمه باز کردن مدال تعیین وزن ماده -->
-                                                    <button type="button"
-                                                        class="btn btn-transparent btn-gram rounded-pill"
-                                                        ng-click="openWeightModal(input)">
-                                                        {{ input.peso || 0 }}
-                                                    </button>
-                                                    <button ng-click="adjustWeight(input, -10)"
-                                                        class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">-</button>
-                                                </div>
-
-                                            </td>
-                                            <!-- td-precent -->
-                                            <td class="td-precent text-ltr">
-                                                <button type="button" class="btn btn-transparent"
-                                                    ng-click="openPercentModal(input)">
-                                                    <small>
-                                                        {{100*input.peso / getSum() | number:2}}%
-                                                    </small>
-                                                </button>
-                                            </td>
-                                            <td class="d-none d-sm-table-cell"></td>
-                                            <!-- td-separator -->
-                                            <td class="td-separator"></td>
-                                            <!-- td-price -->
-                                            <td class="td-price text-danger d-none d-sm-table-cell">
-                                                {{input.tipo.euro * input.peso / 1000 | number:0}} تومان
-                                            </td>
-                                            <!-- td-delete -->
-                                            <td class="td-delete">
-                                                <button type="button" class="btn btn-transparent"
-                                                    ng-click="confirmDelete(input)">
-                                                    <span class="material-symbols-rounded">delete</span>
-                                                </button>
-                                            </td>
-                                        </tr>
-
-
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <!-- end table ingr -->
-
-                        <div ng-show="inputs.length" class="alert alert-info" role="alert">
-                            هزینه تولید: {{getSumEuro()/getSum()*100 | number:0}} تومان/کیلوگرم
-                        </div>
-
-                        <div class="m-3">
-                            <button class="btn">button</button>
-                        </div>
-
-                        <div ng-show="notifation" class="alert alert-warning">{{notifation}}</div>
-                    </div>
-                    <!-- right -->
-                    <div class="col-12 col-lg-5">
-                        <div class="l-recipe-calc mb-3">
-                            <!-- select calculator -->
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="dropdown">
-                                    <button class="btn btn-darkgray dropdown-toggle" type="button"
-                                        data-bs-toggle="dropdown" aria-expanded="false">
-                                        <span class="material-symbols-rounded me-2">calculate</span>
-                                        {{selectCalculate}}°C
+                                <div class="btn-group" role="group" aria-label="Basic example">
+                                    <button ng-show="inputs.length" class="btn btn-purple" ng-click="balanceRecipe()">
+                                        متعادلسازی خودکار دستور
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-start">
-                                        <li><a ng-click="selectCalculate='gelato -11'"
-                                                ng-class="{'active': selectCalculate === 'gelato -11'}"
-                                                class="dropdown-item" href="#">gelato
-                                                -11°C</a></li>
-                                        <li><a ng-click="selectCalculate='gelato -12'"
-                                                ng-class="{'active': selectCalculate === 'gelato -12'}"
-                                                class="dropdown-item" href="#">gelato
-                                                -12°C</a></li>
-                                        <li><a ng-click="selectCalculate='gelato -13'"
-                                                ng-class="{'active': selectCalculate === 'gelato -13'}"
-                                                class="dropdown-item" href="#">gelato
-                                                -13°C</a></li>
-                                        <li><a ng-click="selectCalculate='sorbet -11'"
-                                                ng-class="{'active': selectCalculate === 'sorbet -11'}"
-                                                class="dropdown-item" href="#">sorbet
-                                                -11°C</a></li>
-                                        <li><a ng-click="selectCalculate='sorbet -12'"
-                                                ng-class="{'active': selectCalculate === 'sorbet -12'}"
-                                                class="dropdown-item" href="#">sorbet
-                                                -12°C</a></li>
-                                        <li><a ng-click="selectCalculate='sorbet -13'"
-                                                ng-class="{'active': selectCalculate === 'sorbet -13'}"
-                                                class="dropdown-item" href="#">sorbet
-                                                -13°C</a></li>
-                                    </ul>
-                                </div>
-                                <div class="dropdown">
-                                    <button class="btn btn-darkgray dropdown-toggle" type="button"
-                                        data-bs-toggle="dropdown" aria-expanded="false">
-                                        <span class="material-symbols-rounded">list</span>
+                                    <button ng-show="inputs.length" class="btn btn-purple" ng-click="undoBalance()">
+                                        <span class="material-symbols-rounded">refresh</span>
                                     </button>
-                                    <ul class="dropdown-menu dropdown-menu-end">
-                                        <li><a ng-click="calcMode='children'"
-                                                ng-class="{'active': calcMode === 'children'}" class="dropdown-item"
-                                                href="#">مهد کودک</a></li>
-                                        <li><a ng-click="calcMode='base'" ng-class="{'active': calcMode === 'base'}"
-                                                class="dropdown-item" href="#">نما پایه</a></li>
-                                        <li><a ng-click="calcMode='advinced'"
-                                                ng-class="{'active': calcMode === 'advinced'}" class="dropdown-item"
-                                                href="#">نما پیشرفته</a>
-                                        </li>
-                                    </ul>
                                 </div>
                             </div>
 
-                            <div ng-show="inputs.length" class="l-recipe-calc-body">
-                                <table class="table table-noborder table-hover table-striped-columns">
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="اسکوپ‌پذیری در دمای سرو مورد انتظار. مقدار بهینه ۰ است. هرچه مقدار بیشتر باشد، بستنی نرم‌تر است و هرچه کمتر باشد، سخت‌تر است.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small ms-2">اسکوپ پذیری در</span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700 text-ltr text-warning">-11.0°C</span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range plasticity">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">سخت</div>
-                                                    <div class="x-max">نرم</div>
-                                                    <div class="x-indicator"></div>
-                                                </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
+                            <!-- table ingr -->
+                            <div class="wrap-app-table-ingr mb-5">
+                                <div class="table-responsive overflow-x-auto">
+                                    <table class="table app-table-ingr">
+                                        <thead>
+                                            <tr ng-show="inputs.length">
+                                                <th ng-hide="isHideing" class="td-arrows">
+                                                    <span class="material-symbols-rounded">
+                                                        open_with
+                                                    </span>
+                                                </th>
+                                                <th ng-hide="isHideing" class="td-steep">
+                                                    <button type="button"
+                                                        class="btn btn-transparent btn-xxs  btn-shadow-xs rounded-pill"
+                                                        ng-click="isHideing = !isHideing">
 
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="در ایتالیا، میزان شیرینی جلاتو حدود ۱۵ واحد و برای سوربت‌ها حدود ۱۸ واحد است. وجود لیمو یا کاکائو در جلاتو باعث کاهش شیرینی می‌شود؛ بنابراین هنگام بالانس کردن فرمولاسیون باید این موضوع را در نظر گرفت.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">شیرینی نسبی</span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">{{ ((getSumPOD()/getSum()*1000)/10) | number:2
-                                                }}</span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">12.0</div>
-                                                    <div class="x-max">17.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange((getSumPOD()/getSum()*1000 / 300) * 100) + '%'}">
+                                                        <span class="material-symbols-rounded md-16">
+                                                            chef_hat
+                                                        </span>
+
+                                                    </button>
+                                                </th>
+                                                <!-- th eanbled -->
+                                                <th class="th-enabled">
+                                                    <button ng-show="isHideing" type="button"
+                                                        class="btn btn-transparent active btn-xxs  btn-shadow-xs rounded-pill"
+                                                        ng-click="isHideing = !isHideing">
+
+                                                        <span class="material-symbols-rounded md-16">
+                                                            chef_hat
+                                                        </span>
+
+                                                    </button>
+                                                </th>
+                                                <th class="td-name"></th>
+                                                <th class="d-none d-md-table-cell">
+                                                    <!-- Total Weight -->
+                                                    <button type="button"
+                                                        class="btn btn-transparent btn-xxs  btn-shadow-xs rounded-pill fw-bold"
+                                                        ng-click="openScaleModal()">
+
+                                                        <span class="text-ltr">
+                                                            {{getSum() | number:0}} g
+                                                        </span>
+
+                                                    </button>
+                                                </th>
+                                                <!-- td-precent -->
+                                                <th></th>
+                                                <th class="d-none d-sm-table-cell"></th>
+                                                <!-- td-separator -->
+                                                <th></th>
+                                                <!-- td-price -->
+                                                <th class="d-none d-sm-table-cell"></th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sortable">
+                                            <!-- if empity -->
+                                            <tr ng-show="!inputs.length">
+                                                <td colspan="100%" class="text-center small p-3 text-muted">
+                                                    موردی یافت نشد.
+                                                </td>
+                                            </tr>
+                                            <!-- end if empity -->
+                                            <tr ng-repeat="input in inputs"
+                                                ng-class="{ 'tr-disabled': input.enabled === false }">
+                                                <!-- move rows -->
+                                                <td ng-hide="isHideing" class="td-arrows">
+                                                    <span class="material-symbols-rounded">
+                                                        drag_indicator
+                                                    </span>
+                                                </td>
+                                                <!-- steep ingr -->
+                                                <td ng-hide="isHideing" class="td-steep">
+                                                    <button class="btn btn-steep">
+                                                        <span class="steep">مرحله</span>
+                                                        <span>1</span>
+                                                    </button>
+                                                </td>
+                                                <!-- enable/disable ingr -->
+                                                <td class="td-enabled">
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" role="switch"
+                                                            ng-model="input.enabled" />
                                                     </div>
-                                                </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
+                                                </td>
+                                                <!-- ingr name -->
+                                                <td class="td-name">
+                                                    <h6 class="x-name">{{input.tipo.transation}}</h6>
 
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="این مقدار، PAC استاندارد نیست. این پارامتر نشان می‌دهد که آیا قدرت ضدانجماد کافی در فرمولاسیون وجود دارد یا خیر.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">
-                                                    قدرت ضد انجماد
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            {{ ((getSumPAC()/getSum()*1000)/(100 -
-                                            getSumTotsolidi()/getSum()*100)*100)/10 |
-                                            number:2}}
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">33.0</div>
-                                                    <div class="x-max">42.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange(40 + ((((getSumPAC()/getSum()*1000)/(100 - getSumTotsolidi()/getSum()*100)*10 - 33) / 9) * 20)) + '%'}">
+                                                    <div class="my-3 d-flex align-items-center d-md-none">
+                                                        <button ng-click="adjustWeight(input, 10)"
+                                                            class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">+</button>
+                                                        <!-- دکمه باز کردن مدال تعیین وزن ماده -->
+                                                        <button type="button"
+                                                            class="btn btn-transparent btn-gram rounded-pill"
+                                                            ng-click="openWeightModal(input)">
+                                                            {{ input.peso || 0 }}
+                                                        </button>
+                                                        <button ng-click="adjustWeight(input, -10)"
+                                                            class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">-</button>
                                                     </div>
-                                                </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
+                                                </td>
+                                                <!-- td-grams-btn -->
+                                                <td class="td-grams-btn d-none d-md-table-cell">
+                                                    <div class="d-flex align-items-center">
+                                                        <button ng-click="adjustWeight(input, 10)"
+                                                            class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">+</button>
+                                                        <!-- دکمه باز کردن مدال تعیین وزن ماده -->
+                                                        <button type="button"
+                                                            class="btn btn-transparent btn-gram rounded-pill"
+                                                            ng-click="openWeightModal(input)">
+                                                            {{ input.peso || 0 }}
+                                                        </button>
+                                                        <button ng-click="adjustWeight(input, -10)"
+                                                            class="btn btn-xxs btn-shadow-xs rounded-pill px-3 flex-shrink-0">-</button>
+                                                    </div>
 
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="Top popover">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">نقطه انجماد</span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">
+                                                </td>
+                                                <!-- td-precent -->
+                                                <td class="td-precent text-ltr">
+                                                    <button type="button" class="btn btn-transparent"
+                                                        ng-click="openPercentModal(input)">
+                                                        <small>
+                                                            {{100*input.peso / getSum() | number:2}}%
+                                                        </small>
+                                                    </button>
+                                                </td>
+                                                <td class="d-none d-sm-table-cell"></td>
+                                                <!-- td-separator -->
+                                                <td class="td-separator"></td>
+                                                <!-- td-price -->
+                                                <td class="td-price text-success text-start d-none d-sm-table-cell">
+                                                    {{input.tipo.euro * input.peso / 1000 | number:0}} تومان
+                                                </td>
+                                                <!-- td-delete -->
+                                                <td class="td-delete">
+                                                    <button type="button" class="btn btn-transparent"
+                                                        ng-click="confirmDelete(input)">
+                                                        <span class="material-symbols-rounded md-16">delete</span>
+                                                    </button>
+                                                </td>
+                                            </tr>
+
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- end table ingr -->
+
+                            <div ng-show="inputs.length" class="alert alert-info" role="alert">
+                                هزینه تولید: {{getSumEuro()/getSum()*100 | number:0}} تومان/کیلوگرم
+                            </div>
+
+
+
+
+                            <div ng-show="notifation" class="alert alert-warning">{{notifation}}</div>
+                        </div>
+                        <!-- right -->
+                        <div class="col-12 col-lg-4">
+
+                            <div class="app-table-calc-wrapper">
+                                <!-- select calculator -->
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <div class="dropdown">
+                                        <button class="btn btn-transparent inner-shadow rounded-pill dropdown-toggle"
+                                            type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="material-symbols-rounded me-2">calculate</span>
+                                            {{selectCalculate}}°C
+                                        </button>
+                                        <ul
+                                            class="dropdown-menu dropdown-menu-dark dropdown-menu-sm dropdown-menu-start">
+                                            <li><a ng-click="selectCalculate='gelato -11'"
+                                                    ng-class="{'active': selectCalculate === 'gelato -11'}"
+                                                    class="dropdown-item" href="#">gelato
+                                                    -11°C</a></li>
+                                            <li><a ng-click="selectCalculate='gelato -12'"
+                                                    ng-class="{'active': selectCalculate === 'gelato -12'}"
+                                                    class="dropdown-item" href="#">gelato
+                                                    -12°C</a></li>
+                                            <li><a ng-click="selectCalculate='gelato -13'"
+                                                    ng-class="{'active': selectCalculate === 'gelato -13'}"
+                                                    class="dropdown-item" href="#">gelato
+                                                    -13°C</a></li>
+                                            <li><a ng-click="selectCalculate='sorbet -11'"
+                                                    ng-class="{'active': selectCalculate === 'sorbet -11'}"
+                                                    class="dropdown-item" href="#">sorbet
+                                                    -11°C</a></li>
+                                            <li><a ng-click="selectCalculate='sorbet -12'"
+                                                    ng-class="{'active': selectCalculate === 'sorbet -12'}"
+                                                    class="dropdown-item" href="#">sorbet
+                                                    -12°C</a></li>
+                                            <li><a ng-click="selectCalculate='sorbet -13'"
+                                                    ng-class="{'active': selectCalculate === 'sorbet -13'}"
+                                                    class="dropdown-item" href="#">sorbet
+                                                    -13°C</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-transparent rounded-pill inner-shadow dropdown-toggle"
+                                            type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="material-symbols-rounded">list</span>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-sm dropdown-menu-end">
+                                            <li><a ng-click="calcMode='children'"
+                                                    ng-class="{'active': calcMode === 'children'}" class="dropdown-item"
+                                                    href="#">مهد کودک</a></li>
+                                            <li><a ng-click="calcMode='base'" ng-class="{'active': calcMode === 'base'}"
+                                                    class="dropdown-item" href="#">نما پایه</a></li>
+                                            <li><a ng-click="calcMode='advinced'"
+                                                    ng-class="{'active': calcMode === 'advinced'}" class="dropdown-item"
+                                                    href="#">نما پیشرفته</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="app-table-calc-content">
+                                    <table class="table app-table-calc">
+                                        <!-- Scooblity -->
+                                        <tr class="tr-scoobility">
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1">
+                                                    <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>اسکوپ پذیری</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">
+                                                -11°C
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range plasticity m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">سخت</div>
+                                                        <div class="x-max">نرم</div>
+                                                        <div class="x-indicator"></div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <!-- POD -->
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1">
+                                                    <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>شیرینی نسبی</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value out-of-range">
+                                                {{ ((getSumPOD()/getSum()*1000)/10) | number:2 }}
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">12.0</div>
+                                                        <div class="x-max">17.0</div>
+                                                        <div class="x-indicator"></div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>قدرت ضد انجماد</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">
+                                                {{
+                                                ((getSumPAC()/getSum()*1000) /
+                                                (100 - getSumTotsolidi()/getSum()*100)*100)/10
+                                                | number:2
+                                                }}
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>نقطه انجماد</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">
                                                 {{ (-9 * 0.00001) * Math.pow( (getSumPAC() / getSum() * 100) /
                                                 (getSumAcqua() /
                                                 getSum()), 2 ) - 0.0612 * (getSumPAC() / getSum() * 100) /
                                                 (getSumAcqua() /
                                                 getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() /
                                                 getSum() * 100) | number:2 }}°C
-                                            </span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range"
-                                                    ng-class="{'out-of-range': (-((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) < 2.4 || -((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) > 3.9)}">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">2.4</div>
-                                                    <div class="x-max">3.9</div>
-                                                    <div class="x-indicator"
-                                                        ng-class="{'out-of-range': (-((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) < 2.4 || -((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) > 3.9)}"
-                                                        ng-style="{left: clampRange(40 + ((-((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) - 2.4) / 1.5) * 20) + '%'}">
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="موضوع پیچیده است، اما بیایید این قاعده را در نظر بگیریم: اگر کسر یخ بیش از حد زیاد باشد، به این معناست که مواد جامد موجود در فرمولاسیون کافی نیستند. این مسئله منجر به تشکیل کریستال‌های یخ بزرگ‌تر می‌شود.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">کسر یخ</span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>کسریخ</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">
                                                 {{ ( (1.105 * (getSumAcqua() / getSum())) / ( 1 + ( 0.8765 / Math.log( (
                                                 (-9 *
                                                 0.00001) * Math.pow( (getSumPAC() / getSum() * 100) / (getSumAcqua() /
@@ -487,288 +488,739 @@
                                                 (getSumAcqua() /
                                                 getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() /
                                                 getSum() * 100) ) + input.temp + 1 ) ) ) ) * 100 | number:3 }}
-                                            </span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">45.0</div>
-                                                    <div class="x-max">54.5</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{ left: clampRange( 40 + ( ( ( ( 1.105 * (getSumAcqua() / getSum()) ) / ( 1 + ( 0.8765 / Math.log( ( (-9 * 0.00001) * Math.pow( (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2 ) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100) ) + input.temp + 1 ) ) ) ) * 100 - 45 ) / 9.5 ) * 20 ) + '%' }">
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="قند موجود در محصولات لبنی که طعم شیری ایجاد می‌کند. PAC آن با شکر یکسان است، اما POD آن فقط ۱۶ است. نکته: برای حل شدن آن باید آب کافی در فرمولاسیون وجود داشته باشد.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">لاکتوز</span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">{{getSumLAC()/getSum()*100 | number:2}}</span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range"
-                                                    ng-class="{'out-of-range': (getSumLAC()/getSum()*100 < 4 || getSumLAC()/getSum()*100 > 6)}">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">4.0</div>
-                                                    <div class="x-max">6.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-class="{'out-of-range': (getSumLAC()/getSum()*100 < 4 || getSumLAC()/getSum()*100 > 6)}"
-                                                        ng-style="{left: clampRange(((getSumLAC()/getSum()*100)/10)*100) + '%'}">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>لاکتوز</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">
+                                                {{getSumLAC()/getSum()*100 | number:2}}
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="ماسه‌ای شدن در بستنی که قبلاً با عنوان «نسبت لاکتوز به آب» شناخته می‌شد، احتمال وقوع تبلور لاکتوز در بستنی طی مدت کوتاهی را مشخص می‌کند. اگر نشانگر در محدوده سبز قرار داشته باشد، نباید پدیده ماسه‌ای شدن رخ دهد. عبور از آستانه ۹٪ می‌تواند عمر مفید محصول را از چند روز به مدت کوتاه‌تری کاهش دهد. در صورت تجاوز از این مقدار، معمولاً سهم شیر خشک در فرمولاسیون کاهش داده می‌شود. همچنین می‌توان میزان آب (مثلاً شیر) را افزایش داد؛ اما باید توجه داشت که این کار سهم تمام مواد جامد (پروتئین‌ها، چربی‌ها و سایر مواد جامد) را کاهش می‌دهد.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">
-                                                    نسبت لاکتوز به اب
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span
-                                                class="fw-700">{{(getSumLAC()/getSum()*100)/(getSumAcqua()/getSum()*100)*100
-                                                |
-                                                number:2}} %
-                                            </span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">5.0</div>
-                                                    <div class="x-max">9.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange(40 + (((((getSumLAC()/getSum()*100)/(getSumAcqua()/getSum()*100)*100) - 5) / 4) * 20)) + '%'}">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>اشباع لاکتوز</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value warning">
+                                                {{
+                                                (getSumLAC()/getSum()*100)/
+                                                (getSumAcqua()/getSum()*100)*100 | number:2
+                                                }}
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="گرم‌ترین جزء جلاتو هنگام قرار گرفتن در دهان. این اجزا برای ذوب شدن به زمان بیشتری نیاز دارند و به انتقال عطر و طعم کمک می‌کنند. با این حال، نباید بیش از ۱۰ ثانیه روی کام باقی بمانند.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">
-                                                    چربی
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">{{getSumGrassi()/getSum()*100 | number:2}}</span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">5.0</div>
-                                                    <div class="x-max">12.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange(40 + ((((getSumGrassi()/getSum()*100) - 5) / 7) * 20)) + '%'}">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>چربی</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">
+                                                {{getSumGrassi()/getSum()*100 | number:2}}
+                                            </td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range out-of-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="این مواد مسئول ایجاد اورران (افزایش حجم) در بستنی هستند. توجه داشته باشید که این پارامتر پروتئین تخم‌مرغ را نیز در محاسبات لحاظ می‌کند.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">
-                                                    پروتئین
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">
-                                                {{getSumProteine()/getSum()*100 | number:2}}
-                                            </span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">3.0</div>
-                                                    <div class="x-max">6.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange(40 + ((((getSumProteine()/getSum()*100) - 3) / 3) * 20)) + '%'}">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>پروتئین</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">value</td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="اورران بستنی‌های بر پایه شیر. فرض بر این است که پروتئین‌های مؤثر در ایجاد اورران باید حداقل ۹٪ از کل مواد جامد را تشکیل دهند. پروتئین‌های شیر که دناتوره نشده‌اند، همچنین پروتئین‌های تخم‌مرغ، در ایجاد اورران نقش دارند.">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">
-                                                    پروتئین‌ها در جامدات
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">
-                                                {{(getSumProteine()/getSumTotsolidi())*100 | number:2}}
-                                            </span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">9.0</div>
-                                                    <div class="x-max">13.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange(40 + ((((getSumProteine()/getSumTotsolidi())*100 - 9) / 4) * 20)) + '%'}">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top" data-bs-content="help">help</span>
+                                                    <span>پروتئین در جامدات</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">value</td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="Top popover">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">
-                                                    جامدات کل
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">
-                                                {{getSumTotsolidi()/getSum()*100 | number:2}} %
-                                            </span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">31.0</div>
-                                                    <div class="x-max">45.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange(40 + ((((getSumTotsolidi()/getSum()*100) - 31) / 14) * 20)) + '%'}">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <!-- Total Solids -->
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="اورران بستنی‌های بر پایه شیر. فرض بر این است که پروتئین‌های مؤثر در ایجاد اورران باید حداقل ۹٪ از کل مواد جامد را تشکیل دهند. پروتئین‌های شیر که دناتوره نشده‌اند، همچنین پروتئین‌های تخم‌مرغ، در ایجاد اورران نقش دارند.">help</span>
+                                                    <span>جامدات کل</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">value</td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
-
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>
-                                            <div class="d-flex align-items-center">
-                                                <button class="btn btn-secondary btn-xxs me-2" data-bs-container="body"
-                                                    data-bs-toggle="popover" data-bs-placement="top"
-                                                    data-bs-content="میزان آب موجود در فرمولاسیون">
-                                                    <span class="material-symbols-rounded md-16">help</span>
-                                                </button>
-                                                <span class="small">
-                                                    آب
-                                                </span>
-                                            </div>
-                                        </td>
-                                        <td class="w-a5 text-center text-ltr">
-                                            <span class="fw-700">
-                                                {{getSumAcqua()/getSum()*100 | number:2}} %
-                                            </span>
-                                        </td>
-                                        <td class="text-center w-50">
-                                            <!-- s -->
-                                            <div class="app-calc-range-wraper">
-                                                <button class="btn btn-autoformulation flex-shrink-0">+</button>
-                                                <div class="app-calc-range">
-                                                    <div class="x-range"></div>
-                                                    <div class="x-min">57.0</div>
-                                                    <div class="x-max">70.0</div>
-                                                    <div class="x-indicator"
-                                                        ng-style="{left: clampRange(40 + ((((getSumAcqua()/getSum()*100) - 57) / 13) * 20)) + '%'}">
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                        <!-- water -->
+                                        <tr>
+                                            <td class="parametr_lable">
+                                                <div class="d-flex gap-1"> <span class="material-symbols-rounded md-16"
+                                                        data-bs-toggle="popover" data-bs-container="body"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="میزان آب موجود در فرمولاسیون">help</span>
+                                                    <span>آب</span>
+                                                </div>
+                                            </td>
+                                            <td class="parametr_value">value</td>
+                                            <td class="parametr_range">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range m-0">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">6.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"></div>
                                                     </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
                                                 </div>
-                                                <button class="btn btn-autoformulation flex-shrink-0">-</button>
-                                            </div>
-                                            <!-- e -->
+                                                <!-- e -->
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
 
-                                        </td>
-                                    </tr>
-                                </table>
                             </div>
 
-                            <div ng-show="!inputs.length" class="text-center text-light text-opacity-50 p-2">
-                                <div class="card border-danger bg-danger bg-opacity-10 text-danger">
-                                    <div class="card-body h6">
-                                        دستور فاقد افزودنیست!
+
+
+                            <div class="l-recipe-calc mb-3">
+                                <!-- select calculator -->
+                                <div class="d-flex align-items-center justify-content-between mb-3">
+                                    <div class="dropdown">
+                                        <button class="btn btn-darkgray dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="material-symbols-rounded me-2">calculate</span>
+                                            {{selectCalculate}}°C
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-start">
+                                            <li><a ng-click="selectCalculate='gelato -11'"
+                                                    ng-class="{'active': selectCalculate === 'gelato -11'}"
+                                                    class="dropdown-item" href="#">gelato
+                                                    -11°C</a></li>
+                                            <li><a ng-click="selectCalculate='gelato -12'"
+                                                    ng-class="{'active': selectCalculate === 'gelato -12'}"
+                                                    class="dropdown-item" href="#">gelato
+                                                    -12°C</a></li>
+                                            <li><a ng-click="selectCalculate='gelato -13'"
+                                                    ng-class="{'active': selectCalculate === 'gelato -13'}"
+                                                    class="dropdown-item" href="#">gelato
+                                                    -13°C</a></li>
+                                            <li><a ng-click="selectCalculate='sorbet -11'"
+                                                    ng-class="{'active': selectCalculate === 'sorbet -11'}"
+                                                    class="dropdown-item" href="#">sorbet
+                                                    -11°C</a></li>
+                                            <li><a ng-click="selectCalculate='sorbet -12'"
+                                                    ng-class="{'active': selectCalculate === 'sorbet -12'}"
+                                                    class="dropdown-item" href="#">sorbet
+                                                    -12°C</a></li>
+                                            <li><a ng-click="selectCalculate='sorbet -13'"
+                                                    ng-class="{'active': selectCalculate === 'sorbet -13'}"
+                                                    class="dropdown-item" href="#">sorbet
+                                                    -13°C</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="dropdown">
+                                        <button class="btn btn-darkgray dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                            <span class="material-symbols-rounded">list</span>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><a ng-click="calcMode='children'"
+                                                    ng-class="{'active': calcMode === 'children'}" class="dropdown-item"
+                                                    href="#">مهد کودک</a></li>
+                                            <li><a ng-click="calcMode='base'" ng-class="{'active': calcMode === 'base'}"
+                                                    class="dropdown-item" href="#">نما پایه</a></li>
+                                            <li><a ng-click="calcMode='advinced'"
+                                                    ng-class="{'active': calcMode === 'advinced'}" class="dropdown-item"
+                                                    href="#">نما پیشرفته</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div ng-show="inputs.length" class="l-recipe-calc-body px-0">
+                                    <table class="table table-noborder table-hover table-striped-columns">
+                                        <tr>
+                                            <td class="w-25">
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="اسکوپ‌پذیری در دمای سرو مورد انتظار. مقدار بهینه ۰ است. هرچه مقدار بیشتر باشد، بستنی نرم‌تر است و هرچه کمتر باشد، سخت‌تر است.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="smaller ms-2">اسکوپ پذیری در</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 text-center text-ltr d-none  d-sm-table-cell">
+                                                <span class="fw-700 text-ltr text-warning">-11.0°C</span>
+                                            </td>
+                                            <td class="text-center w-auto">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range plasticity">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">سخت</div>
+                                                        <div class="x-max">نرم</div>
+                                                        <div class="x-indicator"></div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="w-25">
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="در ایتالیا، میزان شیرینی جلاتو حدود ۱۵ واحد و برای سوربت‌ها حدود ۱۸ واحد است. وجود لیمو یا کاکائو در جلاتو باعث کاهش شیرینی می‌شود؛ بنابراین هنگام بالانس کردن فرمولاسیون باید این موضوع را در نظر گرفت.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">شیرینی نسبی</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">{{ ((getSumPOD()/getSum()*1000)/10) | number:2
+                                                    }}</span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">12.0</div>
+                                                        <div class="x-max">17.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange((getSumPOD()/getSum()*1000 / 300) * 100) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="این مقدار، PAC استاندارد نیست. این پارامتر نشان می‌دهد که آیا قدرت ضدانجماد کافی در فرمولاسیون وجود دارد یا خیر.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">
+                                                        قدرت ضد انجماد
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                {{ ((getSumPAC()/getSum()*1000)/(100 -
+                                                getSumTotsolidi()/getSum()*100)*100)/10 |
+                                                number:2}}
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">33.0</div>
+                                                        <div class="x-max">42.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange(40 + ((((getSumPAC()/getSum()*1000)/(100 - getSumTotsolidi()/getSum()*100)*10 - 33) / 9) * 20)) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top" data-bs-content="Top popover">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">نقطه انجماد</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">
+                                                    {{ (-9 * 0.00001) * Math.pow( (getSumPAC() / getSum() * 100) /
+                                                    (getSumAcqua() /
+                                                    getSum()), 2 ) - 0.0612 * (getSumPAC() / getSum() * 100) /
+                                                    (getSumAcqua() /
+                                                    getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) /
+                                                    (getSumAcqua() /
+                                                    getSum() * 100) | number:2 }}°C
+                                                </span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range"
+                                                        ng-class="{'out-of-range': (-((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) < 2.4 || -((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) > 3.9)}">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">2.4</div>
+                                                        <div class="x-max">3.9</div>
+                                                        <div class="x-indicator"
+                                                            ng-class="{'out-of-range': (-((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) < 2.4 || -((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) > 3.9)}"
+                                                            ng-style="{left: clampRange(40 + ((-((-9 * 0.00001) * Math.pow((getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100)) - 2.4) / 1.5) * 20) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="موضوع پیچیده است، اما بیایید این قاعده را در نظر بگیریم: اگر کسر یخ بیش از حد زیاد باشد، به این معناست که مواد جامد موجود در فرمولاسیون کافی نیستند. این مسئله منجر به تشکیل کریستال‌های یخ بزرگ‌تر می‌شود.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">کسر یخ</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">
+                                                    {{ ( (1.105 * (getSumAcqua() / getSum())) / ( 1 + ( 0.8765 /
+                                                    Math.log( (
+                                                    (-9 *
+                                                    0.00001) * Math.pow( (getSumPAC() / getSum() * 100) / (getSumAcqua()
+                                                    /
+                                                    getSum()), 2 ) - 0.0612 * (getSumPAC() / getSum() * 100) /
+                                                    (getSumAcqua() /
+                                                    getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) /
+                                                    (getSumAcqua() /
+                                                    getSum() * 100) ) + input.temp + 1 ) ) ) ) * 100 | number:3 }}
+                                                </span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">45.0</div>
+                                                        <div class="x-max">54.5</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{ left: clampRange( 40 + ( ( ( ( 1.105 * (getSumAcqua() / getSum()) ) / ( 1 + ( 0.8765 / Math.log( ( (-9 * 0.00001) * Math.pow( (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()), 2 ) - 0.0612 * (getSumPAC() / getSum() * 100) / (getSumAcqua() / getSum()) + (getSumMSNF() / getSum() * 100) * (-2.37) / (getSumAcqua() / getSum() * 100) ) + input.temp + 1 ) ) ) ) * 100 - 45 ) / 9.5 ) * 20 ) + '%' }">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="قند موجود در محصولات لبنی که طعم شیری ایجاد می‌کند. PAC آن با شکر یکسان است، اما POD آن فقط ۱۶ است. نکته: برای حل شدن آن باید آب کافی در فرمولاسیون وجود داشته باشد.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">لاکتوز</span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">{{getSumLAC()/getSum()*100 | number:2}}</span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range"
+                                                        ng-class="{'out-of-range': (getSumLAC()/getSum()*100 < 4 || getSumLAC()/getSum()*100 > 6)}">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">4.0</div>
+                                                        <div class="x-max">6.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-class="{'out-of-range': (getSumLAC()/getSum()*100 < 4 || getSumLAC()/getSum()*100 > 6)}"
+                                                            ng-style="{left: clampRange(((getSumLAC()/getSum()*100)/10)*100) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="ماسه‌ای شدن در بستنی که قبلاً با عنوان «نسبت لاکتوز به آب» شناخته می‌شد، احتمال وقوع تبلور لاکتوز در بستنی طی مدت کوتاهی را مشخص می‌کند. اگر نشانگر در محدوده سبز قرار داشته باشد، نباید پدیده ماسه‌ای شدن رخ دهد. عبور از آستانه ۹٪ می‌تواند عمر مفید محصول را از چند روز به مدت کوتاه‌تری کاهش دهد. در صورت تجاوز از این مقدار، معمولاً سهم شیر خشک در فرمولاسیون کاهش داده می‌شود. همچنین می‌توان میزان آب (مثلاً شیر) را افزایش داد؛ اما باید توجه داشت که این کار سهم تمام مواد جامد (پروتئین‌ها، چربی‌ها و سایر مواد جامد) را کاهش می‌دهد.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">
+                                                        <div class="d-flex gap-1"> <span
+                                                                class="material-symbols-rounded md-16">help</span>
+                                                            <span>پارامتر</span>
+                                                        </div>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span
+                                                    class="fw-700">{{(getSumLAC()/getSum()*100)/(getSumAcqua()/getSum()*100)*100
+                                                    |
+                                                    number:2}} %
+                                                </span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">5.0</div>
+                                                        <div class="x-max">9.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange(40 + (((((getSumLAC()/getSum()*100)/(getSumAcqua()/getSum()*100)*100) - 5) / 4) * 20)) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="گرم‌ترین جزء جلاتو هنگام قرار گرفتن در دهان. این اجزا برای ذوب شدن به زمان بیشتری نیاز دارند و به انتقال عطر و طعم کمک می‌کنند. با این حال، نباید بیش از ۱۰ ثانیه روی کام باقی بمانند.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">
+                                                        چربی
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">{{getSumGrassi()/getSum()*100 | number:2}}</span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">5.0</div>
+                                                        <div class="x-max">12.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange(40 + ((((getSumGrassi()/getSum()*100) - 5) / 7) * 20)) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="این مواد مسئول ایجاد اورران (افزایش حجم) در بستنی هستند. توجه داشته باشید که این پارامتر پروتئین تخم‌مرغ را نیز در محاسبات لحاظ می‌کند.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">
+                                                        پروتئین
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">
+                                                    {{getSumProteine()/getSum()*100 | number:2}}
+                                                </span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">3.0</div>
+                                                        <div class="x-max">6.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange(40 + ((((getSumProteine()/getSum()*100) - 3) / 3) * 20)) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="اورران بستنی‌های بر پایه شیر. فرض بر این است که پروتئین‌های مؤثر در ایجاد اورران باید حداقل ۹٪ از کل مواد جامد را تشکیل دهند. پروتئین‌های شیر که دناتوره نشده‌اند، همچنین پروتئین‌های تخم‌مرغ، در ایجاد اورران نقش دارند.">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">
+                                                        پروتئین‌ها در جامدات
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">
+                                                    {{(getSumProteine()/getSumTotsolidi())*100 | number:2}}
+                                                </span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">9.0</div>
+                                                        <div class="x-max">13.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange(40 + ((((getSumProteine()/getSumTotsolidi())*100 - 9) / 4) * 20)) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top" data-bs-content="Top popover">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">
+                                                        جامدات کل
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">
+                                                    {{getSumTotsolidi()/getSum()*100 | number:2}} %
+                                                </span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">31.0</div>
+                                                        <div class="x-max">45.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange(40 + ((((getSumTotsolidi()/getSum()*100) - 31) / 14) * 20)) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <button
+                                                        class="btn btn-secondary btn-xxs me-2 d-none d-sm-inline-flex"
+                                                        data-bs-container="body" data-bs-toggle="popover"
+                                                        data-bs-placement="top"
+                                                        data-bs-content="میزان آب موجود در فرمولاسیون">
+                                                        <span class="material-symbols-rounded md-16">help</span>
+                                                    </button>
+                                                    <span class="small">
+                                                        آب
+                                                    </span>
+                                                </div>
+                                            </td>
+                                            <td class="w-a5 d-none  d-sm-table-cell text-center text-ltr">
+                                                <span class="fw-700">
+                                                    {{getSumAcqua()/getSum()*100 | number:2}} %
+                                                </span>
+                                            </td>
+                                            <td class="text-center w-50">
+                                                <!-- s -->
+                                                <div class="app-calc-range-wraper">
+                                                    <button class="btn btn-autoformulation flex-shrink-0">+</button>
+                                                    <div class="app-calc-range">
+                                                        <div class="x-range"></div>
+                                                        <div class="x-min">57.0</div>
+                                                        <div class="x-max">70.0</div>
+                                                        <div class="x-indicator"
+                                                            ng-style="{left: clampRange(40 + ((((getSumAcqua()/getSum()*100) - 57) / 13) * 20)) + '%'}">
+                                                        </div>
+                                                    </div>
+                                                    <button class="btn btn-autoformulation flex-shrink-0">-</button>
+                                                </div>
+                                                <!-- e -->
+
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <div ng-show="!inputs.length" class="text-center text-light text-opacity-50 p-2">
+                                    <div class="card border-danger bg-danger bg-opacity-10 text-danger">
+                                        <div class="card-body h6">
+                                            دستور فاقد افزودنیست!
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
+                        </div>
                     </div>
                 </div>
 
@@ -791,7 +1243,7 @@
 
                     <table class="table table-hover text-ltr">
                         <tr>
-                            <th>Nutritional values ({{ricetta}})</th>
+                            <th>Nutritional values ({{recipe.name}})</th>
                             <th></th>
                         </tr>
 
@@ -822,7 +1274,7 @@
                             </td>
                         </tr>
 
-                        <tr class="active">
+                        <tr class="table-success">
                             <td>
                                 Total fats
                             </td>
@@ -840,7 +1292,7 @@
                             </td>
                         </tr>
 
-                        <tr class="active">
+                        <tr class="table-success">
                             <td>
                                 Carbohydrates (total)
                             </td>
@@ -848,7 +1300,7 @@
                                 {{getSumCarbo()/getSum()*100 | number:2}}
                             </td>
                         </tr>
-                        <tr class="active">
+                        <tr class="table-success">
                             <td>
                                 Carbohydrates EU (Excl. Fibers)
                             </td>
@@ -885,7 +1337,7 @@
                             </td>
                         </tr>
 
-                        <tr class="active">
+                        <tr class="table-success">
                             <td>
                                 Proteins
                             </td>
@@ -904,7 +1356,8 @@
                         </tr>
                     </table>
                     <div class="text-ltr mb-4">
-                        <p>Energy from protein: {{ ((getSumProteine()/getSum()*100)*4)/(getSumKcal()/getSum()*100)*100 |
+                        <p class="mb-2">Energy from protein: {{
+                            ((getSumProteine()/getSum()*100)*4)/(getSumKcal()/getSum()*100)*100 |
                             number:2}} %</p>
                         <p>Energy from fat: {{ ((getSumGrassi()/getSum()*100)*4)/(getSumKcal()/getSum()*100)*100 |
                             number:2}} %</p>
@@ -1125,15 +1578,6 @@
                 </div>
             </div>
         </div>
-
-
-
-
-
-
-
-
-
 
     </div>
 
@@ -1422,7 +1866,7 @@
         </div>
     </div>
 
-    <div id="printRecipe" class="d-none"></div>
+
 
     <!-- <script src="./assets/js/app.js"></script> -->
     <script src="./assets/js/app.js"></script>
