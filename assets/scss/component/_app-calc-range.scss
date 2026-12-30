@@ -37,6 +37,8 @@
     display: flex;
     align-items: center;
     position: relative;
+    user-select: none;
+    gap: 4px;
 
     // btn +/-
     .btn-autoformulation {
@@ -58,7 +60,7 @@
         opacity: 0.5;
         box-shadow: none;
         // hidden
-        display: none;
+        // display: none;
     }
     &:hover {
         .btn-autoformulation {
@@ -87,6 +89,7 @@
     --indicator-width: 4px;
     --indicator-height: 22px;
     --indicator-margin-left: -2px;
+    --indicator-top: -4px;
     --indicator-shadow: 0rem 0rem 0.5rem 0.2rem black;
     width: 100%;
     height: clamp(14px, 2.4vh, 2rem);
@@ -95,6 +98,31 @@
     background: var(--calc-range-bg);
     // margin-left: 0.4rem;
     // margin-right: 0.4rem;
+
+    // sizes
+    &.app-calc-range_xs {
+        height: 10px;
+        --indicator-height: 11px;
+        --indicator-top: -1px;
+        --calc-range-bg: linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0) 0%,
+            rgb(73, 157, 31) 30%,
+            rgb(60, 128, 2) 50%,
+            rgb(73, 157, 31) 70%,
+            rgba(0, 0, 0, 0) 100%
+        );
+        & .x-range {
+            mask: none !important;
+            background: rgba(0, 0, 0, 0);
+        }
+        & .x-min,
+        & .x-max {
+            font-size: 9px;
+            line-height: 10px;
+            text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.7);
+        }
+    }
 
     // center range
     .x-range {
@@ -134,7 +162,7 @@
         height: var(--indicator-height);
         margin-left: var(--indicator-margin-left);
         position: absolute;
-        top: -4px;
+        top: var(--indicator-top);
         left: 50%;
         z-index: 2;
         border: 1px solid var(--indicator-border-color);

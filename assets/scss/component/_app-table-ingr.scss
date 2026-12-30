@@ -1,8 +1,39 @@
 .wrap-app-table-ingr {
+    position: relative;
     background: #f9f9f9;
     border-radius: 1rem;
     box-shadow: 0 0 10px gray;
     overflow: hidden;
+    @media (max-width: 768px) {
+        & {
+            box-shadow: none;
+        }
+        &:before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            width: 40px;
+            pointer-events: none;
+            box-shadow: inset -2rem 2px 2rem -2rem rgba(0, 0, 0, 0.5);
+        }
+    }
+    @media (max-width: 768px) {
+        &:after {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 40px;
+            pointer-events: none;
+            border-radius: 1rem 0 0 1rem;
+            box-shadow: inset 2rem -2px 2rem -2rem #000;
+        }
+    }
 }
 .app-table-ingr {
     margin: 0;
@@ -181,8 +212,8 @@
         padding: 0.5rem;
         min-width: 120px;
         text-align: center;
-        font-size: 12px;
-        font-weight: bold;
+        font-size: 11px;
+        font-weight: 300;
     }
     // td-delete
     .td-delete {
